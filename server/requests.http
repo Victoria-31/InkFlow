@@ -89,6 +89,22 @@ GET {{baseUrl}}/artist/projects/2147483647
 ### Artist space — malformed id (400 invalid_id)
 GET {{baseUrl}}/artist/projects/0x10
 
+### Artist space — accept the request with a message (200; without SMTP, the email is printed in the server console)
+POST {{baseUrl}}/artist/projects/{{projectRequest.response.body.id}}/accept
+Content-Type: application/json
+
+{
+  "message": "Merci pour votre demande ! Pouvez-vous m'envoyer une photo de la zone ?"
+}
+
+### Artist space — decline the same request (409, already handled); send a new project request first to try a real decline
+POST {{baseUrl}}/artist/projects/{{projectRequest.response.body.id}}/decline
+Content-Type: application/json
+
+{
+  "message": "Ce style ne fait pas partie de mon travail, je vous conseille un autre atelier."
+}
+
 ### Client space — as the artist (403)
 GET {{baseUrl}}/client/projects/1
 

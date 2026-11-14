@@ -1,7 +1,14 @@
 import type { Request, Response } from 'express';
-import type { ArtistProjectDetail, ArtistProjectListItem, ProjectListQuery, ProjectSummary } from '@inkflow/shared';
+import type {
+  ArtistProjectDetail,
+  ArtistProjectListItem,
+  ProjectListQuery,
+  ProjectSummary,
+  RequestDecision,
+} from '@inkflow/shared';
 import { getAccount } from '../middlewares/auth.js';
 import * as projectService from '../services/project.service.js';
+import * as requestDecisionService from '../services/request-decision.service.js';
 
 // id is already checked by validateParams(idParamSchema)
 type ProjectParams = { id: string };
@@ -21,4 +28,15 @@ export async function getArtistProject(req: Request<ProjectParams, ArtistProject
 
 export async function getClientProject(req: Request<ProjectParams, ProjectSummary>, res: Response<ProjectSummary>) {
   res.json(await projectService.getClientProject(Number(req.params.id), getAccount(req).id));
+}
+
+export async function acceptRequest(req: Request<ProjectParams, ProjectSummary, RequestDecision>, res: Response<ProjectSummary>) {
+  res.json(await requestDecisionService.acceptRequest(Number(req.params.id), getAccount(req).id, req.body));
+}
+
+export async function declineRequest(
+  req: Request<ProjectParams, ProjectSummary, RequestDecision>,
+  res: Response<ProjectSummary>,
+) {
+  res.json(await requestDecisionService.declineRequest(Number(req.params.id), getAccount(req).id, req.body));
 }
