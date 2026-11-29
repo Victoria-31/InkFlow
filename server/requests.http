@@ -122,3 +122,16 @@ GET {{baseUrl}}/client/projects/{{projectRequest.response.body.id}}
 
 ### Artist space — as the client (403)
 GET {{baseUrl}}/artist/projects/{{projectRequest.response.body.id}}
+
+### Invite — details (paste the token from the invitation email printed in the console)
+@inviteToken = paste-the-token-here
+GET {{baseUrl}}/invites/{{inviteToken}}
+
+### Invite — activate the client account (logs the client in)
+POST {{baseUrl}}/invites/{{inviteToken}}
+Content-Type: application/json
+
+{
+  "password": "inkflow-dev",
+  "passwordConfirmation": "inkflow-dev"
+}

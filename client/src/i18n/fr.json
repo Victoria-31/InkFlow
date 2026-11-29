@@ -128,7 +128,9 @@
     "consent_required": "Votre accord est nécessaire pour envoyer la demande.",
     "invalid_credentials": "Email ou mot de passe incorrect.",
     "invalid_id": "Identifiant invalide.",
-    "invalid_status": "Statut inconnu."
+    "invalid_status": "Statut inconnu.",
+    "password_too_short": "Le mot de passe doit contenir au moins 8 caractères.",
+    "password_mismatch": "Les deux mots de passe ne sont pas identiques."
   },
   "daysShort": {
     "MON": "Lun",
@@ -204,5 +206,21 @@
       "confirm": "Refuser la demande",
       "done": "Demande de {{name}} refusée. Un email lui a été envoyé."
     }
+  },
+  "invite": {
+    "eyebrow": "Invitation de {{artist}}",
+    "title": "Bienvenue {{name}}",
+    "intro": "Choisissez votre mot de passe pour suivre votre projet ({{bodyArea}}) et échanger avec {{artist}}.",
+    "passwordHint": "8 caractères minimum.",
+    "passwordConfirmation": "Confirmation du mot de passe",
+    "submit": "Créer mon espace",
+    "submitting": "Création…",
+    "accountExists": "Un compte existe déjà avec cet email. Connectez-vous pour retrouver votre projet.",
+    "expiredTitle": "Ce lien a expiré",
+    "expiredText": "Les liens d’invitation sont valables 7 jours. Demandez un nouveau lien à votre tatoueur.",
+    "invalidTitle": "Ce lien n’est pas valide",
+    "invalidText": "Il a peut-être déjà été utilisé. Si vous avez créé votre espace, connectez-vous.",
+    "errorTitle": "Impossible d’ouvrir l’invitation",
+    "errorText": "Une erreur est survenue. Réessayez dans quelques instants."
   }
 }
