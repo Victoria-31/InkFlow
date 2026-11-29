@@ -156,7 +156,10 @@
     "submitting": "Connexion…"
   },
   "dashboard": {
-    "title": "Tableau de bord"
+    "title": "Tableau de bord",
+    "activeProjects_one": "Projet en cours · {{count}}",
+    "activeProjects_other": "Projets en cours · {{count}}",
+    "noActiveProject": "Aucun projet en cours. Les demandes acceptées apparaîtront ici."
   },
   "myProjects": {
     "title": "Mes projets",
@@ -242,5 +245,30 @@
     "COMPLETED": "Terminé",
     "ARCHIVED": "Archivé",
     "CANCELLED": "Refusée"
+  },
+  "projectSheet": {
+    "showDetails": "Voir les détails",
+    "hideDetails": "Masquer les détails",
+    "noteTitle": "Note interne",
+    "addNote": "Ajouter une note",
+    "editNote": "Modifier",
+    "saveNote": "Enregistrer",
+    "notFound": "Ce projet n’existe pas ou n’est plus disponible.",
+    "reference": "IF-{{id}}",
+    "summary": "Résumé du projet",
+    "notePrivate": "Visible de vous seul",
+    "noNote": "Aucune note pour l’instant."
+  },
+  "artistStatus": {
+    "REQUEST": "Demande",
+    "FRAMING": "En discussion",
+    "QUOTE_SENT": "Devis envoyé",
+    "QUOTE_ACCEPTED": "Devis accepté",
+    "AWAITING_DEPOSIT": "Acompte attendu",
+    "CREATION": "Création",
+    "SESSION_DONE": "Séance réalisée",
+    "COMPLETED": "Terminé",
+    "ARCHIVED": "Archivé",
+    "CANCELLED": "Annulé"
   }
 }

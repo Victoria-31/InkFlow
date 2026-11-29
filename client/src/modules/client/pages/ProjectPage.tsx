@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { getProblem } from '@/request/http';
-import { StatusBadge } from '../components/StatusBadge';
+import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useClientProject } from '../hooks/useClientProject';
 
 export function ProjectPage() {
@@ -38,7 +38,7 @@ export function ProjectPage() {
             <h1 id="project-title" ref={headingRef} tabIndex={-1} className="page-title outline-none">
               {project.bodyArea}
             </h1>
-            <StatusBadge status={project.status} />
+            <StatusBadge status={project.status} label={t(`clientStatus.${project.status}`)} />
           </div>
           <p className="text-small text-muted-foreground">{t('myProjects.requestedOn', { date: requestedOn })}</p>
         </header>

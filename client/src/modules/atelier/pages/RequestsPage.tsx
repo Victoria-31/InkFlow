@@ -1,6 +1,6 @@
 import { Outlet, useLocation, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { cn } from 'cn';
+import { cn } from '@/lib/cn';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { RequestCard } from '../components/RequestCard';
 import { useArtistProjects } from '../hooks/useArtistProjects';

@@ -106,6 +106,7 @@ describe('GET /api/artist/projects/:id', () => {
       description: 'Un ensō.',
       availability: ['TUE_PM'],
       flexibleSchedule: false,
+      internalNote: '',
     });
   });
 
@@ -301,6 +302,59 @@ describe('POST /api/artist/projects/:id/accept and /decline', () => {
 
   it('returns 403 for a client', async () => {
     const res = await request(app).post(`/api/artist/projects/${ownProjectId}/accept`).set('Cookie', clientCookie).send({});
+
+    expect(res.status).toBe(403);
+  });
+});
+
+describe('PATCH /api/artist/projects/:id/note', () => {
+  it('saves the note and returns it in the project detail', async () => {
+    const res = await request(app)
+      .patch(`/api/artist/projects/${ownProjectId}/note`)
+      .set('Cookie', artistCookie)
+      .send({ internalNote: '  Prévoir 2 h, peau sensible.  ' });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ internalNote: 'Prévoir 2 h, peau sensible.' });
+    const detail = await request(app).get(`/api/artist/projects/${ownProjectId}`).set('Cookie', artistCookie);
+    expect(detail.body.internalNote).toBe('Prévoir 2 h, peau sensible.');
+  });
+
+  it('clears the note with an empty text', async () => {
+    const res = await request(app)
+      .patch(`/api/artist/projects/${ownProjectId}/note`)
+      .set('Cookie', artistCookie)
+      .send({ internalNote: '' });
+
+    expect(res.status).toBe(200);
+    const project = await prisma.project.findUniqueOrThrow({ where: { id: ownProjectId } });
+    expect(project.internalNote).toBeNull();
+  });
+
+  it('returns 400 for a note over 5,000 characters', async () => {
+    const res = await request(app)
+      .patch(`/api/artist/projects/${ownProjectId}/note`)
+      .set('Cookie', artistCookie)
+      .send({ internalNote: 'a'.repeat(5001) });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toMatchObject({ errors: { internalNote: 'too_long' } });
+  });
+
+  it("returns 404 for another artist's project", async () => {
+    const res = await request(app)
+      .patch(`/api/artist/projects/${otherProjectId}/note`)
+      .set('Cookie', artistCookie)
+      .send({ internalNote: 'Intrusion' });
+
+    expect(res.status).toBe(404);
+  });
+
+  it('returns 403 for a client', async () => {
+    const res = await request(app)
+      .patch(`/api/artist/projects/${ownProjectId}/note`)
+      .set('Cookie', clientCookie)
+      .send({ internalNote: 'Intrusion' });
 
     expect(res.status).toBe(403);
   });

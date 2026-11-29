@@ -1,6 +1,5 @@
-import { useTranslation } from 'react-i18next';
 import type { ProjectStatus } from '@inkflow/shared';
-import { cn } from 'cn';
+import { cn } from '@/lib/cn';
 
 const STATUS_TONES: Partial<Record<ProjectStatus, string>> = {
   REQUEST: 'text-muted-foreground',
@@ -9,11 +8,8 @@ const STATUS_TONES: Partial<Record<ProjectStatus, string>> = {
   ARCHIVED: 'text-muted-foreground',
 };
 
-export function StatusBadge({ status }: { status: ProjectStatus }) {
-  const { t } = useTranslation();
+export function StatusBadge({ status, label }: { status: ProjectStatus; label: string }) {
   const tone = STATUS_TONES[status] ?? 'border-primary-light/40 text-primary-light';
 
-  return (
-    <span className={cn('rounded-full border px-3 py-1 text-small whitespace-nowrap', tone)}>{t(`clientStatus.${status}`)}</span>
-  );
+  return <span className={cn('rounded-full border px-3 py-1 text-small whitespace-nowrap', tone)}>{label}</span>;
 }

@@ -56,6 +56,7 @@ const artistDetailSelect = {
   clientNote: true,
   clientAvailability: true,
   clientFlexibleSchedule: true,
+  internalNote: true,
 } satisfies Prisma.ProjectSelect;
 
 // artistId is the Artist id, not the account id
@@ -88,6 +89,14 @@ export function findAllForClient(accountId: number) {
     orderBy: { createdAt: 'desc' },
     select: clientListSelect,
   });
+}
+
+export async function updateInternalNote(projectId: number, accountId: number, internalNote: string) {
+  const { count } = await prisma.project.updateMany({
+    where: { id: projectId, artist: { accountId: accountId } },
+    data: { internalNote: internalNote || null },
+  });
+  return count;
 }
 
 export function findForClient(projectId: number, accountId: number) {
