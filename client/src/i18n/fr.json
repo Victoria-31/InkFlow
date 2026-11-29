@@ -159,7 +159,15 @@
     "title": "Tableau de bord"
   },
   "myProjects": {
-    "title": "Mes projets"
+    "title": "Mes projets",
+    "listLabel": "Vos projets, les plus récents d’abord",
+    "cardTitle": "{{bodyArea}} · avec {{artist}}",
+    "requestedOn": "Demande du {{date}}",
+    "emptyTitle": "Aucun projet pour l’instant",
+    "emptyText": "Vos projets apparaîtront ici dès qu’un tatoueur aura accepté votre demande.",
+    "withArtist": "Projet avec {{artist}}",
+    "description": "Votre description",
+    "notFound": "Ce projet n’existe pas ou n’est plus disponible."
   },
   "budget": {
     "from": "À partir de {{amount}}",
@@ -222,5 +230,17 @@
     "invalidText": "Il a peut-être déjà été utilisé. Si vous avez créé votre espace, connectez-vous.",
     "errorTitle": "Impossible d’ouvrir l’invitation",
     "errorText": "Une erreur est survenue. Réessayez dans quelques instants."
+  },
+  "clientStatus": {
+    "REQUEST": "Demande envoyée",
+    "FRAMING": "En discussion",
+    "QUOTE_SENT": "Devis à valider",
+    "QUOTE_ACCEPTED": "Date à confirmer",
+    "AWAITING_DEPOSIT": "Acompte attendu",
+    "CREATION": "Création en cours",
+    "SESSION_DONE": "Séance réalisée",
+    "COMPLETED": "Terminé",
+    "ARCHIVED": "Archivé",
+    "CANCELLED": "Refusée"
   }
 }

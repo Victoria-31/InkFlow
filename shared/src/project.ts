@@ -25,6 +25,18 @@ export type ArtistProjectListItem = {
   budgetMax: number | null;
 };
 
+// Item of GET /api/client/projects (dates as ISO strings)
+export type ClientProjectListItem = {
+  id: number;
+  status: ProjectStatus;
+  createdAt: string;
+  artistName: string;
+  bodyArea: string;
+};
+
+// Response of GET /api/client/projects/:id
+export type ClientProjectDetail = ClientProjectListItem & { size: string; description: string };
+
 // Response of GET /api/artist/projects/:id
 export type ArtistProjectDetail = ArtistProjectListItem & {
   email: string;
