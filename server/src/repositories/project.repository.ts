@@ -114,3 +114,36 @@ export async function declineRequest(projectId: number, accountId: number) {
   });
   return count;
 }
+
+export function findByInviteHash(inviteTokenHash: string) {
+  return prisma.project.findUnique({
+    where: { inviteTokenHash: inviteTokenHash },
+    select: {
+      id: true,
+      inviteExpiresAt: true,
+      bodyArea: true,
+      prospectEmail: true,
+      prospectFirstName: true,
+      prospectLastName: true,
+      artist: { select: { account: { select: { firstName: true } } } },
+    },
+  });
+}
+
+type NewClient = { firstName: string; lastName: string; email: string; passwordHash: string };
+
+// Clear the token first so the link works only once
+export function activateInvite(projectId: number, inviteTokenHash: string, client: NewClient) {
+  return prisma.$transaction(async (tx) => {
+    const { count } = await tx.project.updateMany({
+      where: { id: projectId, inviteTokenHash: inviteTokenHash, inviteExpiresAt: { gt: new Date() } },
+      data: { inviteTokenHash: null, inviteExpiresAt: null },
+    });
+    if (count === 0) {
+      return null;
+    }
+    const account = await tx.account.create({ data: { ...client, role: 'CLIENT' }, select: { id: true, role: true } });
+    await tx.project.update({ where: { id: projectId }, data: { clientId: account.id } });
+    return account;
+  });
+}
