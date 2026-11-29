@@ -1,5 +1,5 @@
 import type { ProjectStatus } from '@inkflow/shared';
-import { cn } from 'cn';
+import { cn } from '@/lib/cn';
 
 const STATUS_TONES: Partial<Record<ProjectStatus, string>> = {
   REQUEST: 'text-muted-foreground',

@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn } from 'cn';
+import { cn } from '@/lib/cn';
 
 function Checkbox({ className, ...props }: ComponentProps<'input'>) {
   return (
