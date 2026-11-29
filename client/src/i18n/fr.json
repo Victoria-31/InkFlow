@@ -247,13 +247,17 @@
     "CANCELLED": "Refusée"
   },
   "projectSheet": {
-    "showDetails": "Détails",
-    "hideDetails": "Masquer",
-    "noteTitle": "Note interne · visible de vous seul",
+    "showDetails": "Voir les détails",
+    "hideDetails": "Masquer les détails",
+    "noteTitle": "Note interne",
     "addNote": "Ajouter une note",
     "editNote": "Modifier",
     "saveNote": "Enregistrer",
-    "notFound": "Ce projet n’existe pas ou n’est plus disponible."
+    "notFound": "Ce projet n’existe pas ou n’est plus disponible.",
+    "reference": "IF-{{id}}",
+    "summary": "Résumé du projet",
+    "notePrivate": "Visible de vous seul",
+    "noNote": "Aucune note pour l’instant."
   },
   "artistStatus": {
     "REQUEST": "Demande",

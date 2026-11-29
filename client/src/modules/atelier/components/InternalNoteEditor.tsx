@@ -23,25 +23,33 @@ export function InternalNoteEditor({ projectId, note }: { projectId: number; not
 
   if (!isEditing) {
     return (
-      <section aria-labelledby="internal-note" className="flex flex-col gap-2 rounded-lg bg-primary/20 p-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 id="internal-note" className="text-small text-primary-light">
-            {t('projectSheet.noteTitle')}
-          </h2>
-          <Button variant="link" size="sm" className="h-auto px-0" onClick={startEditing}>
+      <section aria-labelledby="internal-note" className="flex flex-col gap-3 border-l-2 border-primary-light bg-card p-4">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <h2 id="internal-note" className="text-body font-semibold">
+              {t('projectSheet.noteTitle')}
+            </h2>
+            <p className="text-small text-muted-foreground">{t('projectSheet.notePrivate')}</p>
+          </div>
+          <Button variant="link" size="sm" className="h-auto px-0 text-small" onClick={startEditing}>
             {note ? t('projectSheet.editNote') : t('projectSheet.addNote')}
           </Button>
         </div>
-        {note && <p className="text-body whitespace-pre-line">{note}</p>}
+        {note ? (
+          <p className="text-body whitespace-pre-line">{note}</p>
+        ) : (
+          <p className="text-body text-muted-foreground">{t('projectSheet.noNote')}</p>
+        )}
       </section>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3 rounded-lg bg-primary/20 p-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3 border-l-2 border-primary-light bg-card p-4">
       <TextField
         id="internal-note-field"
         label={t('projectSheet.noteTitle')}
+        hint={t('projectSheet.notePrivate')}
         value={draft}
         onChange={setDraft}
         multiline

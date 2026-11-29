@@ -7,7 +7,7 @@ import { useArtistProjects } from '../hooks/useArtistProjects';
 const INACTIVE_STATUSES: ProjectStatus[] = ['REQUEST', 'COMPLETED', 'ARCHIVED', 'CANCELLED'];
 
 export function ActiveProjects() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: projects, isPending, isError } = useArtistProjects();
 
   if (isPending) {
@@ -17,6 +17,7 @@ export function ActiveProjects() {
     return <p role="alert">{t('common.genericError')}</p>;
   }
 
+  const shortDate = new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short' });
   const activeProjects = projects.filter((project) => !INACTIVE_STATUSES.includes(project.status));
 
   return (
@@ -32,12 +33,17 @@ export function ActiveProjects() {
             <li key={project.id}>
               <Link
                 to={`/artist/projects/${project.id}`}
-                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border bg-card p-4 hover:border-input"
+                className="flex flex-col gap-2 rounded-lg border bg-card p-4 hover:border-input"
               >
-                <span className="text-body font-semibold">
-                  {project.firstName} {project.lastName}
+                <span className="flex items-baseline justify-between gap-4">
+                  <span className="text-body font-semibold">
+                    {project.firstName} {project.lastName}
+                  </span>
+                  <time dateTime={project.createdAt} className="text-small whitespace-nowrap text-muted-foreground">
+                    {shortDate.format(new Date(project.createdAt))}
+                  </time>
                 </span>
-                <span className="flex items-center gap-4">
+                <span className="flex items-center justify-between gap-4">
                   <span className="text-body text-muted-foreground">{project.bodyArea}</span>
                   <StatusBadge status={project.status} label={t(`artistStatus.${project.status}`)} />
                 </span>

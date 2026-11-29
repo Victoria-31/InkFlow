@@ -16,7 +16,7 @@ export function ArtistLayout() {
       <header className="border-b">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-2 sm:px-8">
           <Link to="/artist" className="flex items-center gap-2 rounded-md">
-            <img src={logo} alt="" className="size-16" />
+            <img src={logo} alt="" className="size-12 sm:size-16" />
             {/* Logo text: outside the three text sizes */}
             <span className="font-serif text-title">InkFlow</span>
           </Link>
