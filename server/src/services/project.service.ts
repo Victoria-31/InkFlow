@@ -1,8 +1,15 @@
-import type { ArtistProjectDetail, ArtistProjectListItem, ProjectStatus, ProjectSummary } from '@inkflow/shared';
+import type {
+  ArtistProjectDetail,
+  ArtistProjectListItem,
+  ClientProjectDetail,
+  ClientProjectListItem,
+  ProjectStatus,
+} from '@inkflow/shared';
 import { HttpError } from '../errors/http-error.js';
 import * as projectRepository from '../repositories/project.repository.js';
 
 type ArtistProjectRow = Awaited<ReturnType<typeof projectRepository.findAllForArtist>>[number];
+type ClientProjectRow = Awaited<ReturnType<typeof projectRepository.findAllForClient>>[number];
 
 // Explicit list: only these fields leave the API
 function toArtistListItem(project: ArtistProjectRow): ArtistProjectListItem {
@@ -40,10 +47,25 @@ export async function getArtistProject(projectId: number, accountId: number): Pr
   };
 }
 
-export async function getClientProject(projectId: number, accountId: number): Promise<ProjectSummary> {
+function toClientListItem(project: ClientProjectRow): ClientProjectListItem {
+  return {
+    id: project.id,
+    status: project.status,
+    createdAt: project.createdAt.toISOString(),
+    artistName: project.artist.account.firstName,
+    bodyArea: project.bodyArea,
+  };
+}
+
+export async function listClientProjects(accountId: number): Promise<ClientProjectListItem[]> {
+  const projects = await projectRepository.findAllForClient(accountId);
+  return projects.map(toClientListItem);
+}
+
+export async function getClientProject(projectId: number, accountId: number): Promise<ClientProjectDetail> {
   const project = await projectRepository.findForClient(projectId, accountId);
   if (!project) {
     throw new HttpError(404, 'project_not_found');
   }
-  return { id: project.id, status: project.status };
+  return { ...toClientListItem(project), size: project.size, description: project.clientNote };
 }

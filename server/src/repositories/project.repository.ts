@@ -74,10 +74,26 @@ export function findForArtist(projectId: number, accountId: number) {
   });
 }
 
+const clientListSelect = {
+  id: true,
+  status: true,
+  createdAt: true,
+  bodyArea: true,
+  artist: { select: { account: { select: { firstName: true } } } },
+} satisfies Prisma.ProjectSelect;
+
+export function findAllForClient(accountId: number) {
+  return prisma.project.findMany({
+    where: { clientId: accountId },
+    orderBy: { createdAt: 'desc' },
+    select: clientListSelect,
+  });
+}
+
 export function findForClient(projectId: number, accountId: number) {
   return prisma.project.findFirst({
     where: { id: projectId, clientId: accountId },
-    select: { id: true, status: true },
+    select: { ...clientListSelect, size: true, clientNote: true },
   });
 }
 

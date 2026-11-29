@@ -2,6 +2,8 @@ import type { Request, Response } from 'express';
 import type {
   ArtistProjectDetail,
   ArtistProjectListItem,
+  ClientProjectDetail,
+  ClientProjectListItem,
   ProjectListQuery,
   ProjectSummary,
   RequestDecision,
@@ -26,7 +28,14 @@ export async function getArtistProject(req: Request<ProjectParams, ArtistProject
   res.json(await projectService.getArtistProject(Number(req.params.id), getAccount(req).id));
 }
 
-export async function getClientProject(req: Request<ProjectParams, ProjectSummary>, res: Response<ProjectSummary>) {
+export async function listClientProjects(
+  req: Request<NoParams, ClientProjectListItem[]>,
+  res: Response<ClientProjectListItem[]>,
+) {
+  res.json(await projectService.listClientProjects(getAccount(req).id));
+}
+
+export async function getClientProject(req: Request<ProjectParams, ClientProjectDetail>, res: Response<ClientProjectDetail>) {
   res.json(await projectService.getClientProject(Number(req.params.id), getAccount(req).id));
 }
 
