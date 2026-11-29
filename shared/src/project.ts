@@ -44,4 +44,11 @@ export type ArtistProjectDetail = ArtistProjectListItem & {
   description: string;
   availability: Availability[];
   flexibleSchedule: boolean;
+  internalNote: string;
 };
+
+// Body and response of PATCH /api/artist/projects/:id/note
+export const internalNoteSchema = z.object({
+  internalNote: z.string('required').trim().max(5000, 'too_long'),
+});
+export type InternalNote = z.output<typeof internalNoteSchema>;

@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { ClientProjectListItem } from '@inkflow/shared';
-import { StatusBadge } from './StatusBadge';
+import { StatusBadge } from '@/components/ui/StatusBadge';
 
 export function ProjectCard({ project }: { project: ClientProjectListItem }) {
   const { t, i18n } = useTranslation();
@@ -13,7 +13,7 @@ export function ProjectCard({ project }: { project: ClientProjectListItem }) {
         <span className="text-body font-semibold">
           {t('myProjects.cardTitle', { bodyArea: project.bodyArea, artist: project.artistName })}
         </span>
-        <StatusBadge status={project.status} />
+        <StatusBadge status={project.status} label={t(`clientStatus.${project.status}`)} />
       </span>
       <span className="text-small text-muted-foreground">{t('myProjects.requestedOn', { date: requestedOn })}</span>
     </Link>

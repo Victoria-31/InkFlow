@@ -3,6 +3,7 @@ import type {
   ArtistProjectListItem,
   ClientProjectDetail,
   ClientProjectListItem,
+  InternalNote,
   ProjectStatus,
 } from '@inkflow/shared';
 import { HttpError } from '../errors/http-error.js';
@@ -44,7 +45,16 @@ export async function getArtistProject(projectId: number, accountId: number): Pr
     description: project.clientNote,
     availability: project.clientAvailability,
     flexibleSchedule: project.clientFlexibleSchedule,
+    internalNote: project.internalNote ?? '',
   };
+}
+
+export async function updateInternalNote(projectId: number, accountId: number, note: InternalNote): Promise<InternalNote> {
+  const count = await projectRepository.updateInternalNote(projectId, accountId, note.internalNote);
+  if (count === 0) {
+    throw new HttpError(404, 'project_not_found');
+  }
+  return { internalNote: note.internalNote };
 }
 
 function toClientListItem(project: ClientProjectRow): ClientProjectListItem {

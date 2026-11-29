@@ -1,6 +1,7 @@
 import type {
   ArtistProjectDetail,
   ArtistProjectListItem,
+  InternalNote,
   ProjectStatus,
   ProjectSummary,
   RequestDecisionInput,
@@ -24,5 +25,10 @@ export async function acceptRequest(id: number, decision: RequestDecisionInput) 
 
 export async function declineRequest(id: number, decision: RequestDecisionInput) {
   const { data } = await http.post<ProjectSummary>(`/artist/projects/${id}/decline`, decision);
+  return data;
+}
+
+export async function updateInternalNote(id: number, note: InternalNote) {
+  const { data } = await http.patch<InternalNote>(`/artist/projects/${id}/note`, note);
   return data;
 }

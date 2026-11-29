@@ -4,6 +4,7 @@ import type {
   ArtistProjectListItem,
   ClientProjectDetail,
   ClientProjectListItem,
+  InternalNote,
   ProjectListQuery,
   ProjectSummary,
   RequestDecision,
@@ -48,4 +49,8 @@ export async function declineRequest(
   res: Response<ProjectSummary>,
 ) {
   res.json(await requestDecisionService.declineRequest(Number(req.params.id), getAccount(req).id, req.body));
+}
+
+export async function updateInternalNote(req: Request<ProjectParams, InternalNote, InternalNote>, res: Response<InternalNote>) {
+  res.json(await projectService.updateInternalNote(Number(req.params.id), getAccount(req).id, req.body));
 }
