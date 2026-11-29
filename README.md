@@ -91,7 +91,7 @@ Les maquettes exploratoires sont disponibles sur Figma :
 
 ## Stack technique
 
-Monorepo **pnpm** (workspaces) en **TypeScript** : `client/`, `server/` et `shared/` (types, schémas de validation et transitions de statut communs au front et à l'API).
+Monorepo **pnpm** (workspaces) en **TypeScript** : `client/`, `server/` et `shared/` (types et schémas de validation communs au front et à l'API).
 
 ### Frontend
 

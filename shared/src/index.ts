@@ -6,4 +6,5 @@ export * from './id-param.schema.js';
 export * from './project.js';
 export * from './project-request.schema.js';
 export * from './project-status.js';
+export * from './request-decision.schema.js';
 export * from './validation.js';

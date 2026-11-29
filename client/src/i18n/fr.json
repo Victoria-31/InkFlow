@@ -6,7 +6,8 @@
     "continue": "Continuer",
     "logout": "Se déconnecter",
     "notSpecified": "Non précisé",
-    "flexibleSchedule": "Emploi du temps variable"
+    "flexibleSchedule": "Emploi du temps variable",
+    "cancel": "Annuler"
   },
   "header": {
     "studio": "Atelier {{name}}",
@@ -184,6 +185,24 @@
     "styles": "Styles",
     "availability": "Disponibilités",
     "description": "Description",
-    "notFound": "Cette demande n’existe pas ou n’est plus disponible."
+    "notFound": "Cette demande n’existe pas ou n’est plus disponible.",
+    "messageLabel": "Message (facultatif)",
+    "alreadyHandled": "Cette demande a déjà été traitée.",
+    "accept": {
+      "button": "Accepter",
+      "title": "Accepter la demande de {{name}} ?",
+      "text": "{{name}} recevra un email pour accéder à son espace client. Vous pourrez ensuite échanger et préparer le devis.",
+      "hint": "Il sera envoyé avec l’email et deviendra le premier message de vos échanges.",
+      "confirm": "Accepter la demande",
+      "done": "Demande de {{name}} acceptée. Un email lui a été envoyé."
+    },
+    "decline": {
+      "button": "Refuser",
+      "title": "Refuser la demande de {{name}} ?",
+      "text": "{{name}} recevra un email l’informant de votre refus. La demande sera close.",
+      "hint": "Il sera envoyé avec l’email, sans être conservé.",
+      "confirm": "Refuser la demande",
+      "done": "Demande de {{name}} refusée. Un email lui a été envoyé."
+    }
   }
 }

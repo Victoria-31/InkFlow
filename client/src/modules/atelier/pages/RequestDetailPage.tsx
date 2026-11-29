@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { formatBudget, formatSlot } from '@/format';
 import { getProblem } from '@/request/http';
+import { RequestDecisionDialog } from '../components/RequestDecisionDialog';
 import { StyleTags } from '../components/StyleTags';
 import { useArtistProject } from '../hooks/useArtistProject';
 
@@ -95,6 +96,13 @@ function RequestDetail({ id }: { id: number }) {
           </h3>
           <p className="rounded-lg bg-muted p-4 text-body whitespace-pre-line">{request.description}</p>
         </section>
+
+        {request.status === 'REQUEST' && (
+          <footer className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">
+            <RequestDecisionDialog decision="decline" requestId={request.id} name={request.firstName} />
+            <RequestDecisionDialog decision="accept" requestId={request.id} name={request.firstName} />
+          </footer>
+        )}
       </div>
     </article>
   );

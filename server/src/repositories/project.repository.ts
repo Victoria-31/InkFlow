@@ -80,3 +80,37 @@ export function findForClient(projectId: number, accountId: number) {
     select: { id: true, status: true },
   });
 }
+
+export function findRequestForDecision(projectId: number, accountId: number) {
+  return prisma.project.findFirst({
+    where: { id: projectId, artist: { accountId: accountId } },
+    select: {
+      prospectEmail: true,
+      prospectFirstName: true,
+      artist: { select: { account: { select: { firstName: true } } } },
+    },
+  });
+}
+
+type ClientLink = { clientId: number } | { inviteTokenHash: string; inviteExpiresAt: Date };
+
+export function acceptRequest(projectId: number, accountId: number, link: ClientLink, message: string) {
+  return prisma.$transaction(async (tx) => {
+    const { count } = await tx.project.updateMany({
+      where: { id: projectId, artist: { accountId: accountId }, status: 'REQUEST' },
+      data: { status: 'FRAMING', ...link },
+    });
+    if (count === 1 && message) {
+      await tx.requestComment.create({ data: { projectId: projectId, authorId: accountId, content: message } });
+    }
+    return count;
+  });
+}
+
+export async function declineRequest(projectId: number, accountId: number) {
+  const { count } = await prisma.project.updateMany({
+    where: { id: projectId, artist: { accountId: accountId }, status: 'REQUEST' },
+    data: { status: 'CANCELLED' },
+  });
+  return count;
+}

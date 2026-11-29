@@ -1,10 +1,14 @@
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../app.js';
 import { prisma } from '../db/prisma.js';
 import { createArtistAccount, createClientAccount, createProject, sessionCookie } from '../test/fixtures.js';
+import { hashInviteToken } from '../utils/invite-token.js';
+import { sendMail } from '../utils/mailer.js';
 import { AUTH_COOKIE } from '../utils/session.js';
+
+vi.mock('../utils/mailer.js', () => ({ sendMail: vi.fn() }));
 
 // Runs against a real PostgreSQL database (Docker locally, service container in CI)
 const prefix = `artist-space-${Date.now()}`;
@@ -51,6 +55,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  await prisma.requestComment.deleteMany({ where: { project: { artistId: { in: artistIds } } } });
   await prisma.project.deleteMany({ where: { artistId: { in: artistIds } } });
   await prisma.artist.deleteMany({ where: { id: { in: artistIds } } });
   await prisma.account.deleteMany({ where: { id: { in: accountIds } } });
@@ -169,5 +174,134 @@ describe('GET /api/artist/projects', () => {
 
     expect(res.status).toBe(400);
     expect(res.body).toMatchObject({ code: 'validation_error', errors: { status: 'invalid_status' } });
+  });
+});
+
+describe('POST /api/artist/projects/:id/accept and /decline', () => {
+  let louAccountId: number;
+  let louArtistId: number;
+  let louCookie: string;
+  let knownClientEmail: string;
+  let knownClientId: number;
+
+  const lastMail = () => vi.mocked(sendMail).mock.calls.at(-1)?.[0];
+
+  beforeAll(async () => {
+    const lou = await createArtistAccount(`${prefix}-lou`);
+    const known = await createClientAccount(`${prefix}-known`);
+    accountIds.push(lou.id, known.id);
+    artistIds.push(lou.artist!.id);
+    louAccountId = lou.id;
+    louArtistId = lou.artist!.id;
+    louCookie = sessionCookie(lou.id, 'ARTIST');
+    knownClientEmail = known.email;
+    knownClientId = known.id;
+  });
+
+  beforeEach(() => {
+    vi.mocked(sendMail).mockClear();
+  });
+
+  it('moves the request to FRAMING, stores only a hash of the invite and emails the link', async () => {
+    const project = await createProject(louArtistId, null, { prospectEmail: `${prefix}-new@example.com` });
+
+    const res = await request(app)
+      .post(`/api/artist/projects/${project.id}/accept`)
+      .set('Cookie', louCookie)
+      .send({ message: 'Pouvez-vous envoyer une photo de la zone ?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ id: project.id, status: 'FRAMING' });
+
+    const mail = lastMail();
+    expect(mail?.to).toBe(`${prefix}-new@example.com`);
+    expect(mail?.text).toContain('Pouvez-vous envoyer une photo de la zone ?');
+    const token = mail?.text.match(/\/invite\/(\S+)/)?.[1];
+    expect(token).toBeDefined();
+
+    const saved = await prisma.project.findUniqueOrThrow({ where: { id: project.id } });
+    expect(saved.inviteTokenHash).toBe(hashInviteToken(token!));
+    expect(saved.inviteTokenHash).not.toBe(token);
+    const sevenDays = 7 * 24 * 60 * 60 * 1000;
+    expect(saved.inviteExpiresAt!.getTime() - Date.now()).toBeGreaterThan(sevenDays - 60_000);
+  });
+
+  it('saves the message as the first message of the request thread', async () => {
+    const project = await createProject(louArtistId);
+
+    await request(app).post(`/api/artist/projects/${project.id}/accept`).set('Cookie', louCookie).send({ message: 'Bonjour !' });
+
+    const comments = await prisma.requestComment.findMany({ where: { projectId: project.id } });
+    expect(comments).toHaveLength(1);
+    expect(comments[0]).toMatchObject({ authorId: louAccountId, content: 'Bonjour !' });
+  });
+
+  it('saves no message when none is written', async () => {
+    const project = await createProject(louArtistId);
+
+    await request(app).post(`/api/artist/projects/${project.id}/accept`).set('Cookie', louCookie).send({ message: '   ' });
+
+    expect(await prisma.requestComment.count({ where: { projectId: project.id } })).toBe(0);
+  });
+
+  it('links a known client directly, without an invitation', async () => {
+    const project = await createProject(louArtistId, null, { prospectEmail: knownClientEmail });
+
+    const res = await request(app).post(`/api/artist/projects/${project.id}/accept`).set('Cookie', louCookie).send({});
+
+    expect(res.status).toBe(200);
+    const saved = await prisma.project.findUniqueOrThrow({ where: { id: project.id } });
+    expect(saved).toMatchObject({ clientId: knownClientId, inviteTokenHash: null });
+    expect(lastMail()?.text).toContain('/login');
+  });
+
+  it('moves the request to CANCELLED and emails the message without saving it', async () => {
+    const project = await createProject(louArtistId);
+
+    const res = await request(app)
+      .post(`/api/artist/projects/${project.id}/decline`)
+      .set('Cookie', louCookie)
+      .send({ message: 'Ce style ne fait pas partie de mon travail.' });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ id: project.id, status: 'CANCELLED' });
+    expect(lastMail()?.text).toContain('Ce style ne fait pas partie de mon travail.');
+    expect(await prisma.requestComment.count({ where: { projectId: project.id } })).toBe(0);
+  });
+
+  it.each(['accept', 'decline'])('returns 409 when the request was already handled (%s)', async (action) => {
+    const project = await createProject(louArtistId, null, { status: 'FRAMING' });
+
+    const res = await request(app).post(`/api/artist/projects/${project.id}/${action}`).set('Cookie', louCookie).send({});
+
+    expect(res.status).toBe(409);
+    expect(res.body).toMatchObject({ code: 'request_already_handled' });
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("returns 404 for another artist's request", async () => {
+    const res = await request(app).post(`/api/artist/projects/${otherProjectId}/accept`).set('Cookie', louCookie).send({});
+
+    expect(res.status).toBe(404);
+    const other = await prisma.project.findUniqueOrThrow({ where: { id: otherProjectId } });
+    expect(other.status).toBe('REQUEST');
+  });
+
+  it('returns 400 for a message over 1,000 characters', async () => {
+    const project = await createProject(louArtistId);
+
+    const res = await request(app)
+      .post(`/api/artist/projects/${project.id}/decline`)
+      .set('Cookie', louCookie)
+      .send({ message: 'a'.repeat(1001) });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toMatchObject({ errors: { message: 'too_long' } });
+  });
+
+  it('returns 403 for a client', async () => {
+    const res = await request(app).post(`/api/artist/projects/${ownProjectId}/accept`).set('Cookie', clientCookie).send({});
+
+    expect(res.status).toBe(403);
   });
 });

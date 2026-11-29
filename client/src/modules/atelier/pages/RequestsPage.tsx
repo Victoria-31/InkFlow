@@ -1,4 +1,4 @@
-import { Outlet, useParams } from 'react-router';
+import { Outlet, useLocation, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { cn } from 'cn';
 import { useNewScreen } from '@/hooks/useNewScreen';
@@ -8,6 +8,8 @@ import { useArtistProjects } from '../hooks/useArtistProjects';
 export function RequestsPage() {
   const { t } = useTranslation();
   const { id } = useParams();
+  const location = useLocation();
+  const notice: string | undefined = location.state?.notice;
   const isRequestOpen = id !== undefined;
   const headingRef = useNewScreen<HTMLHeadingElement>({ active: !isRequestOpen });
   const { data: requests, isPending, isError } = useArtistProjects('REQUEST');
@@ -59,6 +61,11 @@ export function RequestsPage() {
         </h1>
         {hasRequests && <p className="text-body text-muted-foreground">{t('requests.count', { count: requests.length })}</p>}
       </div>
+      {notice && (
+        <p role="status" className="rounded-lg border bg-card p-4 text-body">
+          {notice}
+        </p>
+      )}
       <div className={cn(hasTwoColumns && 'lg:grid lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-start lg:gap-6')}>
         <div className={cn(isRequestOpen && 'hidden lg:block')}>{list}</div>
         <div className={detailClass}>
