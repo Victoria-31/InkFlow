@@ -4,7 +4,7 @@ import { HttpError } from '../errors/http-error.js';
 import * as accountRepository from '../repositories/account.repository.js';
 import * as projectRepository from '../repositories/project.repository.js';
 import { createInviteToken, INVITE_DURATION_MS } from '../utils/invite-token.js';
-import { sendMail, type Mail } from '../utils/mailer.js';
+import { sendWithoutFailing } from '../utils/send-without-failing.js';
 
 async function findRequest(projectId: number, accountId: number) {
   const request = await projectRepository.findRequestForDecision(projectId, accountId);
@@ -17,14 +17,6 @@ async function findRequest(projectId: number, accountId: number) {
 function throwIfAlreadyHandled(count: number) {
   if (count === 0) {
     throw new HttpError(409, 'request_already_handled');
-  }
-}
-
-async function sendWithoutFailing(mail: Mail) {
-  try {
-    await sendMail(mail);
-  } catch (error) {
-    console.error(error);
   }
 }
 

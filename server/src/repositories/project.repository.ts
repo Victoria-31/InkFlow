@@ -1,6 +1,7 @@
 import type { Prisma } from '@prisma/client';
 import type { ProjectRequest, ProjectStatus } from '@inkflow/shared';
 import { prisma } from '../db/prisma.js';
+import type { AuthAccount } from '../utils/session.js';
 
 // Maps the API vocabulary to the database columns; only renamed fields are listed.
 // consent is checked by validation and is not stored.
@@ -103,6 +104,24 @@ export function findForClient(projectId: number, accountId: number) {
   return prisma.project.findFirst({
     where: { id: projectId, clientId: accountId },
     select: { ...clientListSelect, size: true, clientNote: true },
+  });
+}
+
+function ownedBy(account: AuthAccount): Prisma.ProjectWhereInput {
+  if (account.role === 'ARTIST') {
+    return { artist: { accountId: account.id } };
+  }
+  return { clientId: account.id };
+}
+
+export function findProjectForThread(projectId: number, account: AuthAccount) {
+  return prisma.project.findFirst({
+    where: { id: projectId, ...ownedBy(account) },
+    select: {
+      status: true,
+      artist: { select: { account: { select: { firstName: true, email: true } } } },
+      client: { select: { firstName: true, email: true } },
+    },
   });
 }
 

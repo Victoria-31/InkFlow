@@ -270,5 +270,14 @@
     "COMPLETED": "Terminé",
     "ARCHIVED": "Archivé",
     "CANCELLED": "Annulé"
+  },
+  "thread": {
+    "title": "Échanges",
+    "empty": "Aucun message pour l’instant.",
+    "you": "Vous",
+    "messageLabel": "Votre message",
+    "messagePlaceholder": "Écrire un message…",
+    "send": "Envoyer",
+    "closed": "Les échanges sont fermés pour ce projet."
   }
 }

@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { idParamSchema, internalNoteSchema, projectListQuerySchema, requestDecisionSchema } from '@inkflow/shared';
+import { idParamSchema, internalNoteSchema, messageSchema, projectListQuerySchema, requestDecisionSchema } from '@inkflow/shared';
+import { getThread, postMessage } from '../controllers/message.controller.js';
 import {
   acceptRequest,
   declineRequest,
@@ -29,3 +30,5 @@ artistSpaceRouter.post(
   validateBody(requestDecisionSchema),
   declineRequest,
 );
+artistSpaceRouter.get('/projects/:id/messages', validateParams(idParamSchema), getThread);
+artistSpaceRouter.post('/projects/:id/messages', validateParams(idParamSchema), validateBody(messageSchema), postMessage);
