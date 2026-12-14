@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
+import { cn } from '@/lib/cn';
 
 type TextFieldProps = {
   id: string;
@@ -11,11 +12,26 @@ type TextFieldProps = {
   error?: string;
   hint?: string;
   secondary?: boolean;
+  hideLabel?: boolean;
   multiline?: boolean;
+  rows?: number;
   maxLength?: number;
 } & Pick<ComponentProps<'input'>, 'type' | 'inputMode' | 'autoComplete' | 'placeholder'>;
 
-export function TextField({ id, label, value, onChange, error, hint, secondary, multiline, maxLength, ...rest }: TextFieldProps) {
+export function TextField({
+  id,
+  label,
+  value,
+  onChange,
+  error,
+  hint,
+  secondary,
+  hideLabel,
+  multiline,
+  rows = 6,
+  maxLength,
+  ...rest
+}: TextFieldProps) {
   const hintId = `${id}-hint`;
   const counterId = `${id}-counter`;
   const errorId = `${id}-error`;
@@ -32,7 +48,7 @@ export function TextField({ id, label, value, onChange, error, hint, secondary, 
 
   return (
     <div className="flex flex-col gap-2">
-      <Label htmlFor={id} className={secondary ? 'font-normal text-muted-foreground' : undefined}>
+      <Label htmlFor={id} className={cn(secondary && 'font-normal text-muted-foreground', hideLabel && 'sr-only')}>
         {label}
       </Label>
       {hint && (
@@ -41,7 +57,7 @@ export function TextField({ id, label, value, onChange, error, hint, secondary, 
         </p>
       )}
       {multiline ? (
-        <Textarea {...fieldProps} rows={6} className="bg-card dark:bg-card" />
+        <Textarea {...fieldProps} rows={rows} className="bg-card dark:bg-card" />
       ) : (
         <Input {...fieldProps} {...rest} className="h-11 bg-card dark:bg-card" />
       )}

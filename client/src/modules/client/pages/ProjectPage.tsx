@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { getProblem } from '@/request/http';
+import { MessageThread } from '@/components/ui/MessageThread';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useClientProject } from '../hooks/useClientProject';
 
@@ -52,6 +53,7 @@ export function ProjectPage() {
             <dd className="whitespace-pre-line">{project.description}</dd>
           </div>
         </dl>
+        <MessageThread space="client" projectId={project.id} />
       </article>
     );
   }
