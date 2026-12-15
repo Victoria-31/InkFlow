@@ -107,7 +107,7 @@ Monorepo **pnpm** (workspaces) en **TypeScript** : `client/`, `server/` et `shar
 
 | Technologie                    | Rôle                                                                 |
 | ------------------------------ | -------------------------------------------------------------------- |
-| Node.js 22 + Express 5         | API REST en couches : routes → controllers → services → repositories |
+| Node.js 24 + Express 5         | API REST en couches : routes → controllers → services → repositories |
 | Zod                            | Validation des données, schémas partagés avec le front               |
 | JWT (cookie httpOnly) + Argon2 | Authentification et rôles tatoueur / client                          |
 | sharp                          | Aperçus d'esquisse basse définition avec filigrane                   |
@@ -141,7 +141,7 @@ Monorepo **pnpm** (workspaces) en **TypeScript** : `client/`, `server/` et `shar
 
 ## Démarrer le projet
 
-Prérequis : Node.js 22, pnpm, Docker.
+Prérequis : Node.js 24, pnpm, Docker.
 
 ```bash
 pnpm install
