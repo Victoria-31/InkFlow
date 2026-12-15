@@ -1,5 +1,5 @@
 # Stage 1: install every dependency and compile shared and server
-FROM node:22-slim AS build
+FROM node:24-slim AS build
 # Prisma needs OpenSSL to pick its query engine
 RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 RUN corepack enable
@@ -23,7 +23,7 @@ RUN pnpm --filter @inkflow/shared build \
   && pnpm --filter @inkflow/server deploy --prod /prod/server
 
 # Stage 2: runtime image with the compiled code and production dependencies only
-FROM node:22-slim
+FROM node:24-slim
 RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production
 WORKDIR /app
