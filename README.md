@@ -130,12 +130,12 @@ Monorepo **pnpm** (workspaces) en **TypeScript** : `client/`, `server/` et `shar
 
 ### Déploiement (prévu)
 
-| Technologie       | Rôle                             |
-| ----------------- | -------------------------------- |
-| Vercel            | Front                            |
-| Render            | API                              |
-| PostgreSQL managé | Base de production               |
-| Docker            | Base PostgreSQL en développement |
+| Technologie | Rôle                                             |
+| ----------- | ------------------------------------------------ |
+| Vercel      | Front                                            |
+| Render      | API                                              |
+| Supabase    | Base PostgreSQL et stockage de production        |
+| Docker      | Image de l'API, base PostgreSQL en développement |
 
 ---
 
@@ -158,6 +158,17 @@ pnpm dev                                              # front (5173), API (3000)
 | `pnpm lint`  | Lint de tous les packages                           |
 | `pnpm build` | Build de tous les packages                          |
 | `pnpm test`  | Tests de tous les packages                          |
+
+### Lancer l'API dans un conteneur
+
+L'image de l'API (`server/Dockerfile`) est la même en local et sur Render. Au démarrage, elle applique les migrations (`prisma migrate deploy`) puis lance le serveur.
+
+```bash
+docker compose --profile api up -d --build            # base + API sur http://localhost:3001
+docker compose --profile api stop api                 # arrête l'API, la base reste lancée
+```
+
+Le service `api` lit `server/.env` et se connecte à la base du conteneur `db`. Sans `--profile api`, `docker compose up` ne lance que la base, et `pnpm dev` reste la commande de développement.
 
 ---
 
