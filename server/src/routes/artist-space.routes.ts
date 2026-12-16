@@ -6,6 +6,7 @@ import {
   declineRequest,
   getArtistProject,
   listArtistProjects,
+  resendInvite,
   updateInternalNote,
 } from '../controllers/project.controller.js';
 import { requireAuth, requireRole } from '../middlewares/auth.js';
@@ -30,5 +31,6 @@ artistSpaceRouter.post(
   validateBody(requestDecisionSchema),
   declineRequest,
 );
+artistSpaceRouter.post('/projects/:id/invite', validateParams(idParamSchema), resendInvite);
 artistSpaceRouter.get('/projects/:id/messages', validateParams(idParamSchema), getThread);
 artistSpaceRouter.post('/projects/:id/messages', validateParams(idParamSchema), validateBody(messageSchema), postMessage);

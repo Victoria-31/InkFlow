@@ -51,6 +51,11 @@ export async function declineRequest(
   res.json(await requestDecisionService.declineRequest(Number(req.params.id), getAccount(req).id, req.body));
 }
 
+export async function resendInvite(req: Request<ProjectParams>, res: Response) {
+  await requestDecisionService.resendInvite(Number(req.params.id), getAccount(req).id);
+  res.sendStatus(204);
+}
+
 export async function updateInternalNote(req: Request<ProjectParams, InternalNote, InternalNote>, res: Response<InternalNote>) {
   res.json(await projectService.updateInternalNote(Number(req.params.id), getAccount(req).id, req.body));
 }

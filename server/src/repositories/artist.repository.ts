@@ -18,6 +18,6 @@ export function findPublicProfileByUsername(username: string) {
 export function findByUsername(username: string) {
   return prisma.artist.findUnique({
     where: { username },
-    select: { id: true, workingSlots: true },
+    select: { id: true, workingSlots: true, account: { select: { firstName: true, email: true } } },
   });
 }

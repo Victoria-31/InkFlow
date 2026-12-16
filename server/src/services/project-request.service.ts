@@ -1,8 +1,10 @@
 import type { ProjectRequest } from '@inkflow/shared';
+import { newRequestEmail } from '../emails/request-emails.js';
 import { HttpError } from '../errors/http-error.js';
 import * as artistRepository from '../repositories/artist.repository.js';
 import * as projectRepository from '../repositories/project.repository.js';
 import * as tagRepository from '../repositories/tag.repository.js';
+import { sendWithoutFailing } from '../utils/send-without-failing.js';
 
 export async function createProjectRequest(username: string, request: ProjectRequest) {
   const artist = await artistRepository.findByUsername(username);
@@ -22,5 +24,7 @@ export async function createProjectRequest(username: string, request: ProjectReq
     throw new HttpError(400, 'validation_error', { tagIds: 'unknown_tag' });
   }
 
-  return projectRepository.createRequest(artist.id, { ...request, tagIds });
+  const project = await projectRepository.createRequest(artist.id, { ...request, tagIds });
+  void sendWithoutFailing(newRequestEmail(artist.account, `${request.firstName} ${request.lastName}`, project.id));
+  return project;
 }

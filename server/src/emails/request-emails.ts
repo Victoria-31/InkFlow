@@ -63,6 +63,23 @@ export function declinedEmail(to: Recipient, artistName: string, message: string
   };
 }
 
+export function newRequestEmail(to: Recipient, prospectName: string, projectId: number): Mail {
+  return {
+    to: to.email,
+    subject: `Nouvelle demande de ${prospectName}`,
+    text: [
+      `Bonjour ${to.firstName},`,
+      '',
+      `${prospectName} vous a envoyé une demande de tatouage.`,
+      '',
+      'Consultez-la et répondez dans votre espace InkFlow :',
+      `${APP_URL}/artist/requests/${projectId}`,
+      '',
+      'À bientôt sur InkFlow',
+    ].join('\n'),
+  };
+}
+
 export function newMessageEmail(to: Recipient, authorName: string, path: string): Mail {
   return {
     to: to.email,
