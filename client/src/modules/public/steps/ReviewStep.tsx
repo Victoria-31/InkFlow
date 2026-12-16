@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Label } from '@/components/ui/Label';
@@ -57,7 +58,12 @@ export function ReviewStep({ artist, values, errors, errorText, update }: StepPr
           {t('request.review.consent', { name: artist.firstName })}
         </Label>
         <FieldError id="consent-error" message={errorText('consent')} />
-        <p className="text-small text-muted-foreground">{t('request.review.privacy')}</p>
+        <p className="text-small text-muted-foreground">
+          {t('request.review.privacy')}{' '}
+          <Link to="/privacy" target="_blank" className="underline underline-offset-2 hover:text-foreground">
+            {t('request.review.privacyLink')}
+          </Link>
+        </p>
       </div>
     </>
   );
