@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Mail } from 'lucide-react';
 import { MessageThread } from '@/components/ui/MessageThread';
@@ -7,7 +7,7 @@ import { formatBudget, formatSlot } from '@/format';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { getProblem } from '@/request/http';
 import { InternalNoteEditor } from '../components/InternalNoteEditor';
-import { StyleTags } from '../components/StyleTags';
+import { PendingInvite } from '../components/PendingInvite';
 import { useArtistProject } from '../hooks/useArtistProject';
 
 export function ProjectSheetPage() {
@@ -15,13 +15,6 @@ export function ProjectSheetPage() {
   const { id } = useParams();
   const { data: project, isPending, error } = useArtistProject(Number(id));
   const headingRef = useNewScreen<HTMLHeadingElement>({ active: project !== undefined });
-  const isLargeScreen = window.matchMedia('(width >= 64rem)').matches;
-
-  const backLink = (
-    <Link to="/artist" className="text-body font-semibold text-primary-light underline-offset-4 hover:underline">
-      ‹ {t('artistNav.dashboard')}
-    </Link>
-  );
 
   let content;
   if (isPending) {
@@ -36,9 +29,19 @@ export function ProjectSheetPage() {
     );
   } else {
     const requestedOn = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(new Date(project.createdAt));
-    const budget = formatBudget(t, i18n.language, project);
+    const styles = project.styles.map((style) => style.name).join(', ');
+    const summary = [
+      { label: t('requests.bodyArea'), value: project.bodyArea },
+      { label: t('requests.size'), value: project.size },
+      { label: t('requests.budget'), value: formatBudget(t, i18n.language, project) },
+      { label: t('requests.styles'), value: styles || t('common.notSpecified') },
+    ];
     const slots = project.availability.map((slot) => formatSlot(t, slot));
     if (project.flexibleSchedule) slots.push(t('common.flexibleSchedule'));
+
+    const inviteNotice = project.hasPendingInvite && (
+      <PendingInvite projectId={project.id} name={project.firstName} email={project.email} />
+    );
 
     content = (
       <article aria-labelledby="project-name" className="flex flex-col gap-6">
@@ -51,55 +54,48 @@ export function ProjectSheetPage() {
             <span className="text-small text-muted-foreground">
               {t('projectSheet.reference', { id: String(project.id).padStart(3, '0') })} · {requestedOn}
             </span>
+            <a
+              href={`mailto:${project.email}`}
+              className="flex items-center gap-1 text-small text-muted-foreground underline-offset-4 hover:underline"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              {project.email}
+            </a>
           </div>
-          <a
-            href={`mailto:${project.email}`}
-            className="flex items-center gap-2 self-start text-body text-muted-foreground underline-offset-4 hover:underline"
-          >
-            <Mail className="size-4" aria-hidden="true" />
-            {project.email}
-          </a>
         </header>
 
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:items-start">
-          <section aria-label={t('projectSheet.summary')} className="rounded-lg border bg-card lg:col-start-3">
-            <dl className="grid grid-cols-3 gap-4 p-4 text-body">
-              <div className="flex flex-col gap-1">
-                <dt className="text-small text-muted-foreground">{t('requests.bodyArea')}</dt>
-                <dd>{project.bodyArea}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="text-small text-muted-foreground">{t('requests.size')}</dt>
-                <dd>{project.size}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="text-small text-muted-foreground">{t('requests.budget')}</dt>
-                <dd>{budget}</dd>
-              </div>
+          <section aria-labelledby="project-summary" className="rounded-lg border bg-card lg:col-start-3">
+            <h2 id="project-summary" className="px-4 pt-4 text-body font-semibold">
+              {t('projectSheet.summary')}
+            </h2>
+            <dl className="flex flex-col gap-2 p-4 text-body">
+              {summary.map(({ label, value }) => (
+                <div key={label} className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="text-right">{value}</dd>
+                </div>
+              ))}
             </dl>
-            <details open={isLargeScreen} className="group border-t">
+            <details className="group border-t">
               <summary className="cursor-pointer list-none px-4 py-3 text-small text-primary-light [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">{t('projectSheet.showDetails')} ▾</span>
                 <span className="hidden group-open:inline">{t('projectSheet.hideDetails')} ▴</span>
               </summary>
-              <dl className="grid gap-x-6 gap-y-4 px-4 pb-4 text-body sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <dt className="text-small text-muted-foreground">{t('requests.styles')}</dt>
-                  <dd>{project.styles.length > 0 ? <StyleTags styles={project.styles} /> : t('common.notSpecified')}</dd>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <dt className="text-small text-muted-foreground">{t('requests.availability')}</dt>
+              <dl className="flex flex-col gap-4 px-4 pb-4 text-body">
+                <div className="flex flex-col gap-1">
+                  <dt className="text-muted-foreground">{t('requests.availability')}</dt>
                   <dd>{slots.join(', ')}</dd>
                 </div>
-                <div className="flex flex-col gap-2 sm:col-span-2">
-                  <dt className="text-small text-muted-foreground">{t('requests.description')}</dt>
+                <div className="flex flex-col gap-1">
+                  <dt className="text-muted-foreground">{t('requests.description')}</dt>
                   <dd className="whitespace-pre-line">{project.description}</dd>
                 </div>
               </dl>
             </details>
           </section>
           <div className="lg:col-span-2 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <MessageThread space="artist" projectId={project.id} />
+            <MessageThread space="artist" projectId={project.id} notice={inviteNotice} />
           </div>
           <InternalNoteEditor key={project.id} projectId={project.id} note={project.internalNote} />
         </div>
@@ -107,10 +103,5 @@ export function ProjectSheetPage() {
     );
   }
 
-  return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-8">
-      {backLink}
-      {content}
-    </main>
-  );
+  return <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-8">{content}</main>;
 }

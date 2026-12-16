@@ -107,6 +107,7 @@ describe('GET /api/artist/projects/:id', () => {
       availability: ['TUE_PM'],
       flexibleSchedule: false,
       internalNote: '',
+      hasPendingInvite: false,
     });
   });
 
@@ -302,6 +303,55 @@ describe('POST /api/artist/projects/:id/accept and /decline', () => {
 
   it('returns 403 for a client', async () => {
     const res = await request(app).post(`/api/artist/projects/${ownProjectId}/accept`).set('Cookie', clientCookie).send({});
+
+    expect(res.status).toBe(403);
+  });
+});
+
+describe('POST /api/artist/projects/:id/invite', () => {
+  beforeEach(() => {
+    vi.mocked(sendMail).mockClear();
+  });
+
+  it('replaces an expired link and emails the new one', async () => {
+    const project = await createProject(artistIds[0], null, {
+      status: 'FRAMING',
+      prospectEmail: `${prefix}-pending@example.com`,
+      inviteTokenHash: hashInviteToken(`${prefix}-old`),
+      inviteExpiresAt: new Date('2026-11-01T10:00:00Z'),
+    });
+    const detail = await request(app).get(`/api/artist/projects/${project.id}`).set('Cookie', artistCookie);
+    expect(detail.body.hasPendingInvite).toBe(true);
+
+    const res = await request(app).post(`/api/artist/projects/${project.id}/invite`).set('Cookie', artistCookie);
+
+    expect(res.status).toBe(204);
+    const mail = vi.mocked(sendMail).mock.lastCall?.[0];
+    expect(mail?.to).toBe(`${prefix}-pending@example.com`);
+    const token = mail?.text.match(/\/invite\/(\S+)/)?.[1];
+    expect((await request(app).get(`/api/invites/${token}`)).status).toBe(200);
+    expect((await request(app).get(`/api/invites/${prefix}-old`)).status).toBe(404);
+  });
+
+  it('returns 409 without a pending invite', async () => {
+    const detail = await request(app).get(`/api/artist/projects/${framingProjectId}`).set('Cookie', artistCookie);
+    expect(detail.body.hasPendingInvite).toBe(false);
+
+    const res = await request(app).post(`/api/artist/projects/${framingProjectId}/invite`).set('Cookie', artistCookie);
+
+    expect(res.status).toBe(409);
+    expect(res.body).toMatchObject({ code: 'no_pending_invite' });
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("returns 404 for another artist's project", async () => {
+    const res = await request(app).post(`/api/artist/projects/${otherProjectId}/invite`).set('Cookie', artistCookie);
+
+    expect(res.status).toBe(404);
+  });
+
+  it('returns 403 for a client', async () => {
+    const res = await request(app).post(`/api/artist/projects/${framingProjectId}/invite`).set('Cookie', clientCookie);
 
     expect(res.status).toBe(403);
   });

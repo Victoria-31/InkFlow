@@ -58,6 +58,7 @@ const artistDetailSelect = {
   clientAvailability: true,
   clientFlexibleSchedule: true,
   internalNote: true,
+  inviteTokenHash: true,
 } satisfies Prisma.ProjectSelect;
 
 // artistId is the Artist id, not the account id
@@ -136,7 +137,8 @@ export function findRequestForDecision(projectId: number, accountId: number) {
   });
 }
 
-type ClientLink = { clientId: number } | { inviteTokenHash: string; inviteExpiresAt: Date };
+type InviteLink = { inviteTokenHash: string; inviteExpiresAt: Date };
+type ClientLink = { clientId: number } | InviteLink;
 
 export function acceptRequest(projectId: number, accountId: number, link: ClientLink, message: string) {
   return prisma.$transaction(async (tx) => {
@@ -149,6 +151,14 @@ export function acceptRequest(projectId: number, accountId: number, link: Client
     }
     return count;
   });
+}
+
+export async function renewInvite(projectId: number, accountId: number, link: InviteLink) {
+  const { count } = await prisma.project.updateMany({
+    where: { id: projectId, artist: { accountId: accountId }, inviteTokenHash: { not: null } },
+    data: link,
+  });
+  return count;
 }
 
 export async function declineRequest(projectId: number, accountId: number) {

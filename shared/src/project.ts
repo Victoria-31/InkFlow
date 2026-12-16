@@ -45,6 +45,7 @@ export type ArtistProjectDetail = ArtistProjectListItem & {
   availability: Availability[];
   flexibleSchedule: boolean;
   internalNote: string;
+  hasPendingInvite: boolean;
 };
 
 // Body and response of PATCH /api/artist/projects/:id/note

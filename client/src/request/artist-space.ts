@@ -28,6 +28,10 @@ export async function declineRequest(id: number, decision: RequestDecisionInput)
   return data;
 }
 
+export async function resendInvite(id: number) {
+  await http.post(`/artist/projects/${id}/invite`);
+}
+
 export async function updateInternalNote(id: number, note: InternalNote) {
   const { data } = await http.patch<InternalNote>(`/artist/projects/${id}/note`, note);
   return data;

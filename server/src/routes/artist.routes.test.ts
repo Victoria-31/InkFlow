@@ -1,7 +1,10 @@
 import request from 'supertest';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../app.js';
 import { prisma } from '../db/prisma.js';
+import { sendMail } from '../utils/mailer.js';
+
+vi.mock('../utils/mailer.js', () => ({ sendMail: vi.fn() }));
 
 // Runs against a real PostgreSQL database (Docker locally, service container in CI)
 const username = `test-artist-${Date.now()}`;
@@ -46,6 +49,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  vi.mocked(sendMail).mockClear();
   await prisma.project.deleteMany({ where: { artistId } });
 });
 
@@ -87,6 +91,25 @@ describe('POST /api/artists/:username/projects', () => {
     expect(project).toMatchObject({ artistId, clientId: null, prospectEmail: body.email, clientAvailability: ['TUE_PM'] });
     expect(project.tags).toHaveLength(1);
     expect(await prisma.account.count({ where: { email: body.email } })).toBe(0);
+  });
+
+  it('emails the artist a link to the new request', async () => {
+    const res = await request(app).post(`/api/artists/${username}/projects`).send(validRequest());
+
+    expect(sendMail).toHaveBeenCalledOnce();
+    const mail = vi.mocked(sendMail).mock.lastCall?.[0];
+    expect(mail?.to).toBe(`${username}@example.com`);
+    expect(mail?.text).toContain(`/artist/requests/${res.body.id}`);
+  });
+
+  it('saves the request even when the email fails', async () => {
+    vi.spyOn(console, 'error').mockImplementationOnce(() => {});
+    vi.mocked(sendMail).mockRejectedValueOnce(new Error('SMTP down'));
+
+    const res = await request(app).post(`/api/artists/${username}/projects`).send(validRequest());
+
+    expect(res.status).toBe(201);
+    expect(await countProjects()).toBe(1);
   });
 
   it('returns every error at once, cross-field rules included, and creates nothing', async () => {

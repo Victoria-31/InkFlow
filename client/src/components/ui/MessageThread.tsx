@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { messageSchema, validate } from '@inkflow/shared';
 import { Button } from '@/components/ui/Button';
@@ -10,9 +10,10 @@ import type { ProjectSpace } from '@/request/messages';
 type MessageThreadProps = {
   space: ProjectSpace;
   projectId: number;
+  notice?: ReactNode;
 };
 
-export function MessageThread({ space, projectId }: MessageThreadProps) {
+export function MessageThread({ space, projectId, notice }: MessageThreadProps) {
   const { t, i18n } = useTranslation();
   const { data: thread, isPending, isError } = useThread(space, projectId);
   const postMutation = usePostMessage(space, projectId);
@@ -69,6 +70,7 @@ export function MessageThread({ space, projectId }: MessageThreadProps) {
       <h2 id="thread-title" className="border-b p-4 text-body font-semibold">
         {t('thread.title')}
       </h2>
+      {notice && <div className="px-4 pt-4">{notice}</div>}
       {messages}
       {thread.isOpen ? (
         <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-2 border-t p-4">

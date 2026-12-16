@@ -255,9 +255,13 @@
     "saveNote": "Enregistrer",
     "notFound": "Ce projet n’existe pas ou n’est plus disponible.",
     "reference": "IF-{{id}}",
-    "summary": "Résumé du projet",
+    "summary": "Projet",
     "notePrivate": "Visible de vous seul",
-    "noNote": "Aucune note pour l’instant."
+    "noNote": "Aucune note pour l’instant.",
+    "invitePending": "{{name}} n’a pas encore activé son espace.",
+    "inviteHint": "Vos messages l’y attendront dès sa première connexion.",
+    "resendInvite": "Renvoyer l’invitation",
+    "inviteSent": "Invitation renvoyée à {{email}}. Le lien précédent ne fonctionne plus."
   },
   "artistStatus": {
     "REQUEST": "Demande",

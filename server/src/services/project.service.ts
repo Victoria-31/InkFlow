@@ -46,6 +46,7 @@ export async function getArtistProject(projectId: number, accountId: number): Pr
     availability: project.clientAvailability,
     flexibleSchedule: project.clientFlexibleSchedule,
     internalNote: project.internalNote ?? '',
+    hasPendingInvite: project.inviteTokenHash !== null,
   };
 }
 

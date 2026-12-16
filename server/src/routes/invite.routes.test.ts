@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { app } from '../app.js';
 import { prisma } from '../db/prisma.js';
 import { createArtistAccount, createClientAccount, createProject } from '../test/fixtures.js';
-import { createInviteToken, INVITE_DURATION_MS } from '../utils/invite-token.js';
+import { createInvite } from '../utils/invite-token.js';
 import { verifyPassword } from '../utils/password.js';
 
 // Runs against a real PostgreSQL database (Docker locally, service container in CI)
@@ -13,13 +13,13 @@ let artistId: number;
 
 const password = 'un-mot-de-passe';
 
-async function createInvitedProject(email: string, expiresAt = new Date(Date.now() + INVITE_DURATION_MS)) {
-  const invite = createInviteToken();
+async function createInvitedProject(email: string, expiresAt?: Date) {
+  const invite = createInvite();
   const project = await createProject(artistId, null, {
     status: 'FRAMING',
     prospectEmail: email,
-    inviteTokenHash: invite.hash,
-    inviteExpiresAt: expiresAt,
+    inviteTokenHash: invite.link.inviteTokenHash,
+    inviteExpiresAt: expiresAt ?? invite.link.inviteExpiresAt,
   });
   return { token: invite.token, projectId: project.id };
 }
