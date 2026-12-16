@@ -3,13 +3,7 @@ import { hashPassword } from '../src/utils/password.js';
 
 const prisma = new PrismaClient();
 
-const STYLES = ['Japonais', 'Blackwork', 'Fine line', 'Réalisme', 'Old school', 'Néo-traditionnel'];
-
 async function main() {
-  for (const name of STYLES) {
-    await prisma.tag.upsert({ where: { name }, update: {}, create: { name } });
-  }
-
   // Development-only credentials
   const hashedPassword = await hashPassword('inkflow-dev'); // same Argon2 parameters as the app
   const account = await prisma.account.upsert({

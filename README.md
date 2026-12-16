@@ -170,6 +170,21 @@ docker compose --profile api stop api                 # arrête l'API, la base r
 
 Le service `api` lit `server/.env` et se connecte à la base du conteneur `db`. Sans `--profile api`, `docker compose up` ne lance que la base, et `pnpm dev` reste la commande de développement.
 
+### Créer le tatoueur de démonstration en production
+
+`db:seed` est réservé au développement : son mot de passe est public. En production, `db:demo-artist` crée ou met à jour le tatoueur fictif `/ren-demo`. Il peut être relancé sans créer de doublon, par exemple pour changer le mot de passe (12 caractères minimum).
+
+À lancer après la mise en ligne de l'API, qui applique les migrations (dont la liste des styles). Saisir ces commandes **une par une**. Les trois premières attendent une valeur (adresse de la base Supabase, email qui reçoit les notifications, mot de passe) ; avec `read`, elle ne reste pas dans l'historique du terminal, et `-s` évite de l'afficher.
+
+```bash
+read -rs DATABASE_URL
+read -r DEMO_ARTIST_EMAIL
+read -rs DEMO_ARTIST_PASSWORD
+export DATABASE_URL DEMO_ARTIST_EMAIL DEMO_ARTIST_PASSWORD
+pnpm --filter @inkflow/server db:demo-artist
+unset DATABASE_URL DEMO_ARTIST_EMAIL DEMO_ARTIST_PASSWORD
+```
+
 ---
 
 ## Branches et intégration continue
