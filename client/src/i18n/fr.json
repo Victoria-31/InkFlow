@@ -82,6 +82,7 @@
       "availability": "Disponibilités",
       "consent": "J’accepte que {{name}} utilise ces informations pour étudier ma demande et me contacter. *",
       "privacy": "Envoi sans engagement ni paiement. Vos données restent privées.",
+      "privacyLink": "Lire la politique de confidentialité (nouvel onglet)",
       "edit": "Modifier",
       "submit": "Envoyer ma demande",
       "sending": "Envoi en cours…"
@@ -283,5 +284,94 @@
     "messagePlaceholder": "Écrire un message…",
     "send": "Envoyer",
     "closed": "Les échanges sont fermés pour ce projet."
+  },
+  "legalDocument": {
+    "updatedOn": "Dernière mise à jour : {{date}}",
+    "contactTitle": "Contact",
+    "contactText": "Pour toute question ou pour exercer vos droits, écrivez à"
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "sections": [
+      {
+        "title": "Éditrice",
+        "text": "InkFlow est publié par Victoria Fonteny, dans le cadre d’une formation de conceptrice développeuse d’applications chez Simplon. C’est un projet étudiant, sans activité commerciale."
+      },
+      {
+        "title": "Hébergement",
+        "text": "Trois prestataires hébergent le service :",
+        "items": [
+          "Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis – privacy@vercel.com",
+          "Application : Render Services, Inc., 525 Brannan Street, Suite 300, San Francisco, CA 94107, États-Unis – +1 415 319 8186",
+          "Base de données : Supabase, Inc., États-Unis (données stockées en Irlande) – privacy@supabase.com"
+        ]
+      },
+      {
+        "title": "Contenus",
+        "text": "Les textes et les images publiés par un tatoueur restent sa propriété. Ils ne peuvent pas être réutilisés sans son accord."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "sections": [
+      {
+        "title": "Responsable",
+        "text": "Victoria Fonteny, éditrice d’InkFlow, est responsable du traitement de vos données."
+      },
+      {
+        "title": "Données collectées",
+        "text": "InkFlow utilise uniquement les données que vous saisissez et celles nécessaires au fonctionnement du service :",
+        "items": [
+          "Votre demande : prénom, nom, email, emplacement et taille du tatouage, styles, budget, description et disponibilités. Le budget et les styles sont facultatifs ; sans les autres informations, la demande ne peut pas être envoyée.",
+          "Votre compte : prénom, nom, email et mot de passe, enregistré sous une forme chiffrée irréversible.",
+          "Vos échanges avec le tatoueur, et les notes de travail qu’il rédige sur votre projet.",
+          "Données techniques : nos hébergeurs peuvent enregistrer votre adresse IP et les pages demandées, pour la sécurité du service."
+        ]
+      },
+      {
+        "title": "Données de santé",
+        "text": "N’indiquez pas d’information de santé (allergie, traitement, maladie) dans votre demande ni dans vos messages. Parlez-en directement avec votre tatoueur."
+      },
+      {
+        "title": "Pourquoi ces données",
+        "text": "Elles ne servent ni à la publicité ni à la revente.",
+        "items": [
+          "Étudier votre demande et vous répondre, avec votre consentement. Vous pouvez le retirer à tout moment en nous écrivant.",
+          "Gérer votre compte, suivre votre projet et vous envoyer les emails liés à celui-ci, pour fournir le service que vous avez demandé.",
+          "Protéger le service contre les abus, dans notre intérêt légitime."
+        ]
+      },
+      {
+        "title": "Qui y a accès",
+        "text": "Le tatoueur à qui vous écrivez, l’éditrice d’InkFlow, et les prestataires nécessaires au service :",
+        "items": [
+          "Vercel (États-Unis) : affichage du site",
+          "Render (États-Unis) : fonctionnement de l’application",
+          "Supabase (États-Unis, données stockées en Irlande) : base de données",
+          "Brevo (France) : envoi des emails"
+        ]
+      },
+      {
+        "title": "Transferts hors de l’Union européenne",
+        "text": "Vercel, Render et Supabase sont des sociétés américaines. Vercel et Render adhèrent au cadre de protection des données UE – États-Unis (Data Privacy Framework). Supabase s’appuie sur les clauses contractuelles types de la Commission européenne."
+      },
+      {
+        "title": "Durée de conservation",
+        "items": [
+          "Demande refusée ou restée sans suite : 1 an après son envoi.",
+          "Compte et projets : 3 ans après la dernière activité.",
+          "Vous pouvez demander une suppression plus tôt, à tout moment."
+        ]
+      },
+      {
+        "title": "Cookies",
+        "text": "InkFlow utilise un seul cookie, nécessaire à votre connexion. Il dure 7 jours et disparaît quand vous vous déconnectez. Aucun cookie publicitaire ni de mesure d’audience n’est utilisé."
+      },
+      {
+        "title": "Vos droits",
+        "text": "Vous pouvez demander l’accès à vos données, leur rectification, leur suppression, la limitation de leur utilisation ou leur copie dans un format réutilisable. Vous pouvez aussi vous opposer à leur utilisation. Nous répondons sous un mois. Si la réponse ne vous convient pas, vous pouvez adresser une réclamation à la CNIL (cnil.fr)."
+      }
+    ]
   }
 }
