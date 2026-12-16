@@ -8,6 +8,7 @@ import type {
 } from '@inkflow/shared';
 import { HttpError } from '../errors/http-error.js';
 import * as projectRepository from '../repositories/project.repository.js';
+import { getFileUrl } from '../utils/storage.js';
 
 type ArtistProjectRow = Awaited<ReturnType<typeof projectRepository.findAllForArtist>>[number];
 type ClientProjectRow = Awaited<ReturnType<typeof projectRepository.findAllForClient>>[number];
@@ -38,6 +39,7 @@ export async function getArtistProject(projectId: number, accountId: number): Pr
   if (!project) {
     throw new HttpError(404, 'project_not_found');
   }
+  const references = await Promise.all(project.references.map(async ({ id, file }) => ({ id, url: await getFileUrl(file) })));
   return {
     ...toArtistListItem(project),
     email: project.prospectEmail,
@@ -47,6 +49,7 @@ export async function getArtistProject(projectId: number, accountId: number): Pr
     flexibleSchedule: project.clientFlexibleSchedule,
     internalNote: project.internalNote ?? '',
     hasPendingInvite: project.inviteTokenHash !== null,
+    references,
   };
 }
 

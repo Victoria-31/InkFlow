@@ -62,6 +62,18 @@
       "flexibleSchedule": "Mon emploi du temps change souvent",
       "closed": "atelier fermé"
     },
+    "references": {
+      "title": "Vos inspirations.",
+      "intro": "Dessins, photos, matières : ce qui vous inspire. Cette étape est facultative.",
+      "add": "Ajouter des images",
+      "hint": "{{count}} images maximum, JPEG, PNG ou WebP, {{megabytes}} Mo par image.",
+      "count_one": "{{count}} image sur {{total}}",
+      "count_other": "{{count}} images sur {{total}}",
+      "listLabel": "Vos inspirations",
+      "alt": "Inspiration {{number}}",
+      "remove": "Retirer",
+      "removeLabel": "Retirer l’image {{number}}"
+    },
     "contact": {
       "title": "Faisons connaissance.",
       "asideTitle": "Un échange, pas une inscription.",
@@ -131,7 +143,10 @@
     "invalid_id": "Identifiant invalide.",
     "invalid_status": "Statut inconnu.",
     "password_too_short": "Le mot de passe doit contenir au moins 8 caractères.",
-    "password_mismatch": "Les deux mots de passe ne sont pas identiques."
+    "password_mismatch": "Les deux mots de passe ne sont pas identiques.",
+    "invalid_image": "Ce format n’est pas accepté. Choisissez une image JPEG, PNG ou WebP.",
+    "image_too_large": "Cette image est trop lourde.",
+    "too_many_images": "Vous avez atteint le nombre maximum d’images."
   },
   "daysShort": {
     "MON": "Lun",
@@ -199,6 +214,8 @@
     "styles": "Styles",
     "availability": "Disponibilités",
     "description": "Description",
+    "references": "Inspirations client",
+    "referenceAlt": "Inspiration {{number}}, ouvrir dans un nouvel onglet",
     "notFound": "Cette demande n’existe pas ou n’est plus disponible.",
     "messageLabel": "Message (facultatif)",
     "alreadyHandled": "Cette demande a déjà été traitée.",
@@ -303,7 +320,7 @@
         "items": [
           "Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis – privacy@vercel.com",
           "Application : Render Services, Inc., 525 Brannan Street, Suite 300, San Francisco, CA 94107, États-Unis – +1 415 319 8186",
-          "Base de données : Supabase, Inc., États-Unis (données stockées en Irlande) – privacy@supabase.com"
+          "Base de données et images : Supabase, Inc., États-Unis (données stockées en Irlande) – privacy@supabase.com"
         ]
       },
       {
@@ -323,7 +340,7 @@
         "title": "Données collectées",
         "text": "InkFlow utilise uniquement les données que vous saisissez et celles nécessaires au fonctionnement du service :",
         "items": [
-          "Votre demande : prénom, nom, email, emplacement et taille du tatouage, styles, budget, description et disponibilités. Le budget et les styles sont facultatifs ; sans les autres informations, la demande ne peut pas être envoyée.",
+          "Votre demande : prénom, nom, email, emplacement et taille du tatouage, styles, budget, description, disponibilités et images d’inspiration. Le budget, les styles et les images sont facultatifs ; sans les autres informations, la demande ne peut pas être envoyée.",
           "Votre compte : prénom, nom, email et mot de passe, enregistré sous une forme chiffrée irréversible.",
           "Vos échanges avec le tatoueur, et les notes de travail qu’il rédige sur votre projet.",
           "Données techniques : nos hébergeurs peuvent enregistrer votre adresse IP et les pages demandées, pour la sécurité du service."
@@ -348,7 +365,7 @@
         "items": [
           "Vercel (États-Unis) : affichage du site",
           "Render (États-Unis) : fonctionnement de l’application",
-          "Supabase (États-Unis, données stockées en Irlande) : base de données",
+          "Supabase (États-Unis, données stockées en Irlande) : base de données et images",
           "Brevo (France) : envoi des emails"
         ]
       },

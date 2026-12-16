@@ -54,7 +54,10 @@ GET {{baseUrl}}/artists/ren
 ### Artists — send a project request
 # @name projectRequest
 POST {{baseUrl}}/artists/ren/projects
-Content-Type: application/json
+Content-Type: multipart/form-data; boundary=inkflow
+
+--inkflow
+Content-Disposition: form-data; name="request"
 
 {
   "firstName": "Léa",
@@ -69,6 +72,7 @@ Content-Type: application/json
   "flexibleSchedule": false,
   "consent": true
 }
+--inkflow--
 
 # The requests below need the project request above, then a login (artist first, client further down)
 ### Artist space — incoming requests, newest first (200)

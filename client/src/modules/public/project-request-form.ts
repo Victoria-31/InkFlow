@@ -1,4 +1,14 @@
-import type { Availability, FieldErrors, ProjectRequestInput, PublicArtist } from '@inkflow/shared';
+import {
+  MAX_REFERENCE_BYTES,
+  MAX_REFERENCES,
+  REFERENCE_TYPES,
+  type Availability,
+  type FieldErrors,
+  type ProjectRequestInput,
+  type PublicArtist,
+} from '@inkflow/shared';
+
+export type ReferenceFile = { file: File; previewUrl: string };
 
 // Form values as typed by the user: budgets stay strings until submission
 export type FormValues = Omit<ProjectRequestInput, 'budgetMin' | 'budgetMax' | 'consent'> & {
@@ -7,6 +17,7 @@ export type FormValues = Omit<ProjectRequestInput, 'budgetMin' | 'budgetMax' | '
   tagIds: number[];
   availability: Availability[];
   flexibleSchedule: boolean;
+  references: ReferenceFile[];
   consent: boolean;
 };
 
@@ -19,18 +30,20 @@ export const emptyForm: FormValues = {
   description: '',
   availability: [],
   flexibleSchedule: false,
+  references: [],
   firstName: '',
   lastName: '',
   email: '',
   consent: false,
 };
 
-export const STEPS = ['project', 'contact', 'review'] as const;
+export const STEPS = ['project', 'references', 'contact', 'review'] as const;
 export type Step = (typeof STEPS)[number];
 
 // Fields validated before leaving each step
 export const STEP_FIELDS: Record<Step, string[]> = {
   project: ['bodyArea', 'size', 'tagIds', 'budgetMin', 'budgetMax', 'description', 'availability', 'flexibleSchedule'],
+  references: ['references'],
   contact: ['firstName', 'lastName', 'email'],
   review: ['consent'],
 };
@@ -57,6 +70,27 @@ export function toRequest(values: FormValues) {
 
 export function toggle<T>(list: T[], item: T) {
   return list.includes(item) ? list.filter((value) => value !== item) : [...list, item];
+}
+
+function findReferenceError(file: File, count: number) {
+  if (!REFERENCE_TYPES.includes(file.type)) return 'invalid_image';
+  if (file.size > MAX_REFERENCE_BYTES) return 'image_too_large';
+  if (count >= MAX_REFERENCES) return 'too_many_images';
+  return undefined;
+}
+
+export function addReferences(current: ReferenceFile[], files: File[]) {
+  const references = [...current];
+  let firstError: string | undefined;
+  for (const file of files) {
+    const error = findReferenceError(file, references.length);
+    if (error) {
+      firstError ??= error;
+    } else {
+      references.push({ file, previewUrl: URL.createObjectURL(file) });
+    }
+  }
+  return { references, error: firstError };
 }
 
 // "availability.0" → "availability": one error per field, keeping the first

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Tag } from './artist.js';
 import type { Availability } from './availability.js';
 import { PROJECT_STATUSES, type ProjectStatus } from './project-status.js';
+import type { ReferenceImage } from './reference.js';
 
 // Response of GET /api/client/projects/:id
 export type ProjectSummary = { id: number; status: ProjectStatus };
@@ -46,6 +47,7 @@ export type ArtistProjectDetail = ArtistProjectListItem & {
   flexibleSchedule: boolean;
   internalNote: string;
   hasPendingInvite: boolean;
+  references: ReferenceImage[];
 };
 
 // Body and response of PATCH /api/artist/projects/:id/note

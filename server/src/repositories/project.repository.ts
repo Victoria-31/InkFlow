@@ -5,7 +5,7 @@ import type { AuthAccount } from '../utils/session.js';
 
 // Maps the API vocabulary to the database columns; only renamed fields are listed.
 // consent is checked by validation and is not stored.
-export function createRequest(artistId: number, request: ProjectRequest) {
+export function createRequest(artistId: number, request: ProjectRequest, referenceFiles: string[]) {
   const {
     firstName,
     lastName,
@@ -33,6 +33,7 @@ export function createRequest(artistId: number, request: ProjectRequest) {
       clientAvailability: availability,
       clientFlexibleSchedule: flexibleSchedule,
       tags: { create: tagIds.map((tagId) => ({ tagId })) },
+      references: { create: referenceFiles.map((file) => ({ file, source: 'CLIENT' })) },
     },
     select: { id: true, status: true, createdAt: true },
   });
@@ -59,6 +60,7 @@ const artistDetailSelect = {
   clientFlexibleSchedule: true,
   internalNote: true,
   inviteTokenHash: true,
+  references: { where: { source: 'CLIENT' }, orderBy: { id: 'asc' }, select: { id: true, file: true } },
 } satisfies Prisma.ProjectSelect;
 
 // artistId is the Artist id, not the account id

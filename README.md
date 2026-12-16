@@ -145,7 +145,7 @@ Prérequis : Node.js 24, pnpm, Docker.
 
 ```bash
 pnpm install
-docker compose up -d                                  # PostgreSQL local
+docker compose up -d                                  # PostgreSQL et stockage d'images locaux
 cp server/.env.sample server/.env                     # variables d'environnement
 pnpm --filter @inkflow/server prisma:migrate          # applique les migrations
 pnpm --filter @inkflow/server db:seed                 # données de démonstration

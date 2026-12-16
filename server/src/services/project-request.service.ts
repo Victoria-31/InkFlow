@@ -1,12 +1,36 @@
+import { randomUUID } from 'node:crypto';
 import type { ProjectRequest } from '@inkflow/shared';
 import { newRequestEmail } from '../emails/request-emails.js';
 import { HttpError } from '../errors/http-error.js';
 import * as artistRepository from '../repositories/artist.repository.js';
 import * as projectRepository from '../repositories/project.repository.js';
 import * as tagRepository from '../repositories/tag.repository.js';
+import { detectImageType } from '../utils/image-type.js';
 import { sendWithoutFailing } from '../utils/send-without-failing.js';
+import { deleteFiles, uploadFiles, type StoredFile } from '../utils/storage.js';
 
-export async function createProjectRequest(username: string, request: ProjectRequest) {
+function toStoredFile(content: Buffer): StoredFile {
+  const type = detectImageType(content);
+  if (!type) {
+    throw new HttpError(400, 'validation_error', { references: 'invalid_image' });
+  }
+  return { key: `references/${randomUUID()}.${type.extension}`, content, contentType: type.contentType };
+}
+
+async function saveRequest(artistId: number, request: ProjectRequest, files: StoredFile[]) {
+  const keys = files.map((file) => file.key);
+  try {
+    await uploadFiles(files);
+    return await projectRepository.createRequest(artistId, request, keys);
+  } catch (error) {
+    if (keys.length > 0) {
+      await deleteFiles(keys).catch(console.error);
+    }
+    throw error;
+  }
+}
+
+export async function createProjectRequest(username: string, request: ProjectRequest, images: Buffer[]) {
   const artist = await artistRepository.findByUsername(username);
   if (!artist) {
     throw new HttpError(404, 'artist_not_found');
@@ -24,7 +48,8 @@ export async function createProjectRequest(username: string, request: ProjectReq
     throw new HttpError(400, 'validation_error', { tagIds: 'unknown_tag' });
   }
 
-  const project = await projectRepository.createRequest(artist.id, { ...request, tagIds });
+  const files = images.map(toStoredFile);
+  const project = await saveRequest(artist.id, { ...request, tagIds }, files);
   void sendWithoutFailing(newRequestEmail(artist.account, `${request.firstName} ${request.lastName}`, project.id));
   return project;
 }

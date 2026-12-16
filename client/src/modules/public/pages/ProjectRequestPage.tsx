@@ -24,6 +24,7 @@ import {
 } from '../project-request-form';
 import { ContactStep } from '../steps/ContactStep';
 import { ProjectStep } from '../steps/ProjectStep';
+import { ReferencesStep } from '../steps/ReferencesStep';
 import { RequestSent } from '../steps/RequestSent';
 import { ReviewStep } from '../steps/ReviewStep';
 
@@ -80,12 +81,16 @@ export function ProjectRequestPage() {
       return;
     }
     if (result.success) {
-      createRequest.mutate(result.data, {
-        onError: (error) => {
-          const fieldErrors = getProblem(error)?.errors;
-          if (fieldErrors) showErrors(byField(fieldErrors));
+      const images = values.references.map((reference) => reference.file);
+      createRequest.mutate(
+        { request: result.data, images },
+        {
+          onError: (error) => {
+            const fieldErrors = getProblem(error)?.errors;
+            if (fieldErrors) showErrors(byField(fieldErrors));
+          },
         },
-      });
+      );
     }
   }
 
@@ -121,10 +126,10 @@ export function ProjectRequestPage() {
       >
         <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
           {step === 'project' && <ProjectStep {...stepProps} />}
+          {step === 'references' && <ReferencesStep {...stepProps} />}
           {step === 'contact' && <ContactStep {...stepProps} />}
           {step === 'review' && <ReviewStep {...stepProps} />}
 
-          {step !== 'review' && <p className="text-small text-muted-foreground">{t('request.requiredNote')}</p>}
           {hasServerError && (
             <p role="alert" className="text-body text-destructive">
               {t('common.genericError')}

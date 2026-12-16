@@ -12,6 +12,7 @@ export async function getArtist(req: Request<ArtistParams, PublicArtist>, res: R
 }
 
 export async function createProject(req: Request<ArtistParams, CreatedProject, ProjectRequest>, res: Response<CreatedProject>) {
-  const project = await projectRequestService.createProjectRequest(req.params.username, req.body);
+  const images = Array.isArray(req.files) ? req.files.map((file) => file.buffer) : [];
+  const project = await projectRequestService.createProjectRequest(req.params.username, req.body, images);
   res.status(201).json(project);
 }
