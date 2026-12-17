@@ -165,10 +165,10 @@ L'image de l'API (`server/Dockerfile`) est la même en local et sur Render. Au d
 
 ```bash
 docker compose --profile api up -d --build            # base + API sur http://localhost:3001
-docker compose --profile api stop api                 # arrête l'API, la base reste lancée
+docker compose --profile api stop api                 # arrête l'API, le reste continue
 ```
 
-Le service `api` lit `server/.env` et se connecte à la base du conteneur `db`. Sans `--profile api`, `docker compose up` ne lance que la base, et `pnpm dev` reste la commande de développement.
+Le service `api` lit `server/.env` et se connecte à la base du conteneur `db`. Sans `--profile api`, `docker compose up` ne lance que la base et le stockage d'images, et `pnpm dev` reste la commande de développement.
 
 ### Créer le tatoueur de démonstration en production
 
