@@ -6,7 +6,10 @@ export async function getArtist(username: string) {
   return data;
 }
 
-export async function createProjectRequest(username: string, request: ProjectRequest) {
-  const { data } = await http.post<CreatedProjectRequest>(`/artists/${encodeURIComponent(username)}/projects`, request);
+export async function createProjectRequest(username: string, request: ProjectRequest, images: File[]) {
+  const form = new FormData();
+  form.append('request', JSON.stringify(request));
+  images.forEach((image) => form.append('references', image));
+  const { data } = await http.post<CreatedProjectRequest>(`/artists/${encodeURIComponent(username)}/projects`, form);
   return data;
 }

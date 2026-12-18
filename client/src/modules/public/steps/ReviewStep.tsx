@@ -4,6 +4,7 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { Label } from '@/components/ui/Label';
 import { formatBudget, formatSlot } from '@/format';
 import { toRequest } from '../project-request-form';
+import { ReferenceThumbnails } from '../components/ReferenceThumbnails';
 import { FieldError } from './FieldError';
 import type { StepProps } from './types';
 
@@ -37,6 +38,7 @@ export function ReviewStep({ artist, values, errors, errorText, update }: StepPr
           ))}
         </dl>
         <p className="border-t pt-4 text-body whitespace-pre-line text-muted-foreground">{values.description}</p>
+        <ReferenceThumbnails references={values.references} />
       </section>
 
       <div className="text-body">

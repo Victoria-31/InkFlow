@@ -38,9 +38,9 @@ export function StepLayout({ artist, stepIndex, title, intro, aside, children }:
         <KoiIllustration />
       </div>
       <div className="flex flex-col gap-6">
-        <div aria-hidden="true" className="grid grid-cols-3 gap-2">
+        <div aria-hidden="true" className="flex gap-2">
           {STEPS.map((step, index) => (
-            <span key={step} className={`h-0.5 rounded-full ${index <= stepIndex ? 'bg-primary-light' : 'bg-border'}`} />
+            <span key={step} className={`h-0.5 flex-1 rounded-full ${index <= stepIndex ? 'bg-primary-light' : 'bg-border'}`} />
           ))}
         </div>
         {children}

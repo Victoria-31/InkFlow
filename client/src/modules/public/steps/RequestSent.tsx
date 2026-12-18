@@ -4,6 +4,7 @@ import { useNewScreen } from '@/hooks/useNewScreen';
 import type { CreatedProjectRequest, PublicArtist } from '@inkflow/shared';
 import { buttonVariants } from '@/components/ui/Button';
 import { KoiIllustration } from '../components/KoiIllustration';
+import { ReferenceThumbnails } from '../components/ReferenceThumbnails';
 import type { FormValues } from '../project-request-form';
 
 type RequestSentProps = { artist: PublicArtist; values: FormValues; project: CreatedProjectRequest };
@@ -40,6 +41,7 @@ export function RequestSent({ artist, values, project }: RequestSentProps) {
             </p>
           </div>
           {styles.length > 0 && <p className="text-body text-muted-foreground">{styles.join(' / ')}</p>}
+          <ReferenceThumbnails references={values.references} />
         </section>
 
         <section aria-labelledby="next-steps" className="flex flex-col gap-3">

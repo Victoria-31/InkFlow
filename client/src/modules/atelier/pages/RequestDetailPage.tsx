@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { formatBudget, formatSlot } from '@/format';
 import { getProblem } from '@/request/http';
+import { ReferenceGallery } from '../components/ReferenceGallery';
 import { RequestDecisionDialog } from '../components/RequestDecisionDialog';
 import { StyleTags } from '../components/StyleTags';
 import { useArtistProject } from '../hooks/useArtistProject';
@@ -96,6 +97,15 @@ function RequestDetail({ id }: { id: number }) {
           </h3>
           <p className="rounded-lg bg-muted p-4 text-body whitespace-pre-line">{request.description}</p>
         </section>
+
+        {request.references.length > 0 && (
+          <section aria-labelledby="request-references" className="flex flex-col gap-2">
+            <h3 id="request-references" className="text-small text-muted-foreground">
+              {t('requests.references')}
+            </h3>
+            <ReferenceGallery references={request.references} />
+          </section>
+        )}
 
         {request.status === 'REQUEST' && (
           <footer className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">

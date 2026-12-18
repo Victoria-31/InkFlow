@@ -9,6 +9,7 @@ import { sendMail } from '../utils/mailer.js';
 import { AUTH_COOKIE } from '../utils/session.js';
 
 vi.mock('../utils/mailer.js', () => ({ sendMail: vi.fn() }));
+vi.mock('../utils/storage.js', () => ({ getFileUrl: (key: string) => Promise.resolve(`https://storage.test/${key}?signed`) }));
 
 // Runs against a real PostgreSQL database (Docker locally, service container in CI)
 const prefix = `artist-space-${Date.now()}`;
@@ -108,7 +109,19 @@ describe('GET /api/artist/projects/:id', () => {
       flexibleSchedule: false,
       internalNote: '',
       hasPendingInvite: false,
+      references: [],
     });
+  });
+
+  it('returns a temporary link for each reference image', async () => {
+    const reference = await prisma.reference.create({
+      data: { projectId: ownProjectId, file: 'references/koi.png', source: 'CLIENT' },
+    });
+
+    const res = await request(app).get(`/api/artist/projects/${ownProjectId}`).set('Cookie', artistCookie);
+    await prisma.reference.delete({ where: { id: reference.id } });
+
+    expect(res.body.references).toEqual([{ id: reference.id, url: 'https://storage.test/references/koi.png?signed' }]);
   });
 
   it("returns 404 for another artist's project, as if it did not exist", async () => {

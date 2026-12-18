@@ -34,6 +34,7 @@ export function ContactStep({ artist, values, errorText, update }: StepProps) {
         error={errorText('email')}
       />
       <Notice title={t('request.contact.noticeTitle')}>{t('request.contact.noticeText', { name: artist.firstName })}</Notice>
+      <p className="text-small text-muted-foreground">{t('request.requiredNote')}</p>
     </>
   );
 }

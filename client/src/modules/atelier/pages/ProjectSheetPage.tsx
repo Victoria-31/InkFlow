@@ -8,6 +8,7 @@ import { useNewScreen } from '@/hooks/useNewScreen';
 import { getProblem } from '@/request/http';
 import { InternalNoteEditor } from '../components/InternalNoteEditor';
 import { PendingInvite } from '../components/PendingInvite';
+import { ReferenceGallery } from '../components/ReferenceGallery';
 import { useArtistProject } from '../hooks/useArtistProject';
 
 export function ProjectSheetPage() {
@@ -91,6 +92,14 @@ export function ProjectSheetPage() {
                   <dt className="text-muted-foreground">{t('requests.description')}</dt>
                   <dd className="whitespace-pre-line">{project.description}</dd>
                 </div>
+                {project.references.length > 0 && (
+                  <div className="flex flex-col gap-1">
+                    <dt className="text-muted-foreground">{t('requests.references')}</dt>
+                    <dd>
+                      <ReferenceGallery references={project.references} />
+                    </dd>
+                  </div>
+                )}
               </dl>
             </details>
           </section>
