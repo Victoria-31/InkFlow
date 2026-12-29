@@ -41,7 +41,7 @@ export function RequestDecisionDialog({ decision, requestId, name }: RequestDeci
       {
         onSuccess: () => {
           const notice = t(`requests.${decision}.done`, { name: name });
-          navigate('/artist/requests', { state: { notice: notice } });
+          navigate('/artist/projects', { state: { notice: notice } });
         },
       },
     );

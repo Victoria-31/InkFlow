@@ -48,14 +48,15 @@ const artistListSelect = {
   bodyArea: true,
   clientBudgetMin: true,
   clientBudgetMax: true,
+  clientNote: true,
   tags: { select: { tag: { select: { id: true, name: true } } } },
+  sketches: { where: { status: 'VALIDATED' }, select: { id: true }, take: 1 },
 } satisfies Prisma.ProjectSelect;
 
 const artistDetailSelect = {
   ...artistListSelect,
   prospectEmail: true,
   size: true,
-  clientNote: true,
   clientAvailability: true,
   clientFlexibleSchedule: true,
   internalNote: true,

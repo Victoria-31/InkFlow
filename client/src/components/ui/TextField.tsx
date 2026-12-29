@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import { cn } from '@/lib/cn';
+import { cn } from '@/utils/cn';
 
 type TextFieldProps = {
   id: string;

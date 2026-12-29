@@ -105,6 +105,7 @@ describe('GET /api/artist/projects/:id', () => {
       budgetMin: 300,
       budgetMax: 450,
       description: 'Un ensō.',
+      hasValidatedSketch: false,
       availability: ['TUE_PM'],
       flexibleSchedule: false,
       internalNote: '',
@@ -145,6 +146,46 @@ describe('GET /api/artist/projects/:id', () => {
   });
 });
 
+describe('GET /api/artist/dashboard', () => {
+  it('returns 403 for a client', async () => {
+    const res = await request(app).get('/api/artist/dashboard').set('Cookie', clientCookie);
+
+    expect(res.status).toBe(403);
+  });
+
+  it('returns the public username and no session when none is planned', async () => {
+    const res = await request(app).get('/api/artist/dashboard').set('Cookie', emptyArtistCookie);
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ username: `${prefix}-mia`, nextAppointment: null });
+  });
+
+  it('returns the earliest confirmed session still to come', async () => {
+    const day = 24 * 60 * 60 * 1000;
+    const inTwoDays = new Date(Date.now() + 2 * day);
+    await prisma.appointment.createMany({
+      data: [
+        { projectId: ownProjectId, date: new Date(Date.now() - day), durationMinutes: 60, status: 'CONFIRMED' },
+        { projectId: ownProjectId, date: new Date(Date.now() + day), durationMinutes: 60, status: 'PROPOSED' },
+        { projectId: ownProjectId, date: inTwoDays, durationMinutes: 90, status: 'CONFIRMED' },
+        { projectId: otherProjectId, date: new Date(Date.now() + day), durationMinutes: 60, status: 'CONFIRMED' },
+      ],
+    });
+
+    const res = await request(app).get('/api/artist/dashboard').set('Cookie', artistCookie);
+    await prisma.appointment.deleteMany({ where: { projectId: { in: [ownProjectId, otherProjectId] } } });
+
+    expect(res.body.nextAppointment).toEqual({
+      projectId: ownProjectId,
+      date: inTwoDays.toISOString(),
+      durationMinutes: 90,
+      firstName: 'Léa',
+      lastName: 'Martin',
+      bodyArea: 'Nuque',
+    });
+  });
+});
+
 describe('GET /api/artist/projects', () => {
   it('returns 403 for a client', async () => {
     const res = await request(app).get('/api/artist/projects').set('Cookie', clientCookie);
@@ -167,6 +208,8 @@ describe('GET /api/artist/projects', () => {
       styles: [{ id: tagId, name: `${prefix}-style` }],
       budgetMin: 300,
       budgetMax: 450,
+      description: 'Un ensō.',
+      hasValidatedSketch: false,
     });
   });
 
@@ -175,6 +218,18 @@ describe('GET /api/artist/projects', () => {
 
     expect(res.body.map((project: { id: number }) => project.id)).toContain(framingProjectId);
     expect(res.body).toHaveLength(3);
+  });
+
+  it('flags a project whose sketch is validated', async () => {
+    const sketch = await prisma.sketch.create({
+      data: { projectId: framingProjectId, version: 1, originalFile: 'sketches/enso.png', status: 'VALIDATED' },
+    });
+
+    const res = await request(app).get('/api/artist/projects').set('Cookie', artistCookie);
+    await prisma.sketch.delete({ where: { id: sketch.id } });
+
+    const flagged = res.body.filter((project: { hasValidatedSketch: boolean }) => project.hasValidatedSketch);
+    expect(flagged.map((project: { id: number }) => project.id)).toEqual([framingProjectId]);
   });
 
   it('returns an empty list when the artist has no request', async () => {

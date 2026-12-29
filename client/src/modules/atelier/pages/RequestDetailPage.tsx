@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useNewScreen } from '@/hooks/useNewScreen';
-import { formatBudget, formatSlot } from '@/format';
+import { formatBudget, formatSlot } from '@/utils/format';
 import { getProblem } from '@/request/http';
 import { ReferenceGallery } from '../components/ReferenceGallery';
 import { RequestDecisionDialog } from '../components/RequestDecisionDialog';
@@ -16,37 +16,34 @@ export function RequestDetailPage() {
 
 function RequestDetail({ id }: { id: number }) {
   const { t, i18n } = useTranslation();
-  const isLargeScreen = window.matchMedia('(width >= 64rem)').matches;
   const { data: request, isPending, error } = useArtistProject(id);
   // Waits for the heading to exist
-  const headingRef = useNewScreen<HTMLHeadingElement>({
-    active: request !== undefined,
-    scroll: isLargeScreen ? 'nearest' : 'top',
-  });
+  const headingRef = useNewScreen<HTMLHeadingElement>({ active: request !== undefined });
 
   const backLink = (
-    <Link
-      to="/artist/requests"
-      className="text-body font-semibold text-primary-light underline-offset-4 hover:underline lg:hidden"
-    >
+    <Link to="/artist/projects" className="text-body font-semibold text-primary-light underline-offset-4 hover:underline">
       ‹ {t('requests.back')}
     </Link>
   );
 
   if (isPending) {
-    return <p role="status">{t('common.loading')}</p>;
+    return (
+      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-8">
+        <p role="status">{t('common.loading')}</p>
+      </main>
+    );
   }
   if (error) {
     // Another artist's request also gets a 404
     const status = getProblem(error)?.status;
     const message = status === 404 || status === 400 ? t('requests.notFound') : t('common.genericError');
     return (
-      <div className="flex flex-col gap-4">
+      <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-8 sm:px-8">
         {backLink}
         <p role="alert" className="text-body">
           {message}
         </p>
-      </div>
+      </main>
     );
   }
 
@@ -55,14 +52,14 @@ function RequestDetail({ id }: { id: number }) {
   if (request.flexibleSchedule) slots.push(t('common.flexibleSchedule'));
 
   return (
-    <article aria-labelledby="request-name" className="flex flex-col gap-6">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-8">
       {backLink}
       <div className="flex flex-col gap-6 rounded-xl border bg-card p-6">
         <header className="flex flex-col gap-2 border-b pb-6">
           <p className="eyebrow">{t('requests.reference', { id: String(request.id).padStart(3, '0'), date: receivedOn })}</p>
-          <h2 id="request-name" ref={headingRef} tabIndex={-1} className="font-serif text-title outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="font-serif text-title outline-none">
             {request.firstName} {request.lastName}
-          </h2>
+          </h1>
           <a href={`mailto:${request.email}`} className="text-body text-primary-light underline-offset-4 hover:underline">
             {request.email}
           </a>
@@ -114,6 +111,6 @@ function RequestDetail({ id }: { id: number }) {
           </footer>
         )}
       </div>
-    </article>
+    </main>
   );
 }

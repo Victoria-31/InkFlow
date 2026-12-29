@@ -13,3 +13,10 @@ export const PROJECT_STATUSES = [
 ] as const;
 
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+
+export const CLOSED_STATUSES = ['COMPLETED', 'ARCHIVED', 'CANCELLED'] as const satisfies readonly ProjectStatus[];
+export type ClosedStatus = (typeof CLOSED_STATUSES)[number];
+
+export function isClosedStatus(status: ProjectStatus): status is ClosedStatus {
+  return CLOSED_STATUSES.some((closedStatus) => closedStatus === status);
+}

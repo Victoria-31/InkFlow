@@ -172,10 +172,28 @@
     "submitting": "Connexion…"
   },
   "dashboard": {
-    "title": "Tableau de bord",
-    "activeProjects_one": "Projet en cours · {{count}}",
-    "activeProjects_other": "Projets en cours · {{count}}",
-    "noActiveProject": "Aucun projet en cours. Les demandes acceptées apparaîtront ici."
+    "title": "L’atelier en mouvement",
+    "nextSession": "Prochaine séance",
+    "sessionDuration": "{{minutes}} min"
+  },
+  "archive": {
+    "title": "Projets clos",
+    "empty": "Aucun projet terminé, archivé ou annulé."
+  },
+  "board": {
+    "search": "Rechercher un projet",
+    "columnsLabel": "Étape affichée",
+    "columns": {
+      "requests": "Demandes",
+      "quote": "Devis et acompte",
+      "creation": "Création",
+      "ready": "Prêt pour la séance",
+      "aftercare": "Suivi"
+    },
+    "emptyColumn": "Aucun projet",
+    "showMore": "Lire la suite",
+    "showLess": "Réduire",
+    "requestedOn": "Demande du {{date}}"
   },
   "myProjects": {
     "title": "Mes projets",
@@ -194,19 +212,16 @@
   },
   "artistNav": {
     "label": "Espace atelier",
-    "dashboard": "Tableau de bord",
-    "requests": "Demandes"
+    "dashboard": "Projets",
+    "archive": "Archives",
+    "myLink": "Mon lien",
+    "copyLink": "Copier mon lien de demande",
+    "copied": "Copié",
+    "linkCopied": "Lien copié",
+    "copyFailed": "Copie impossible. Votre lien : {{url}}"
   },
   "requests": {
-    "eyebrow": "Atelier",
-    "title": "Demandes",
-    "count_one": "{{count}} demande en attente",
-    "count_other": "{{count}} demandes en attente",
-    "listLabel": "Demandes reçues, les plus récentes d’abord",
-    "emptyTitle": "Aucune demande pour l’instant",
-    "emptyText": "Les demandes arrivent ici dès qu’un prospect remplit le formulaire de votre page publique.",
-    "select": "Sélectionnez une demande pour voir son détail.",
-    "back": "Toutes les demandes",
+    "back": "Tous les projets",
     "reference": "Demande IF-{{id}} · reçue le {{date}}",
     "bodyArea": "Emplacement",
     "size": "Taille",
