@@ -4,7 +4,7 @@ import { messageSchema, validate } from '@inkflow/shared';
 import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/TextField';
 import { usePostMessage, useThread } from '@/hooks/useThread';
-import { cn } from '@/lib/cn';
+import { cn } from '@/utils/cn';
 import type { ProjectSpace } from '@/request/messages';
 
 type MessageThreadProps = {

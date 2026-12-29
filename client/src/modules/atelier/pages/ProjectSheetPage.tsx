@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Mail } from 'lucide-react';
 import { MessageThread } from '@/components/ui/MessageThread';
 import { StatusBadge } from '@/components/ui/StatusBadge';
-import { formatBudget, formatSlot } from '@/format';
+import { STATUS_TONES } from '@/components/ui/status-tones';
+import { formatBudget, formatSlot } from '@/utils/format';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { getProblem } from '@/request/http';
 import { InternalNoteEditor } from '../components/InternalNoteEditor';
@@ -51,7 +52,7 @@ export function ProjectSheetPage() {
             {project.firstName} {project.lastName}
           </h1>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <StatusBadge status={project.status} label={t(`artistStatus.${project.status}`)} />
+            <StatusBadge tone={STATUS_TONES[project.status]} label={t(`artistStatus.${project.status}`)} />
             <span className="text-small text-muted-foreground">
               {t('projectSheet.reference', { id: String(project.id).padStart(3, '0') })} · {requestedOn}
             </span>

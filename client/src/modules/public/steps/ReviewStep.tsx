@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Label } from '@/components/ui/Label';
-import { formatBudget, formatSlot } from '@/format';
+import { formatBudget, formatSlot } from '@/utils/format';
 import { toRequest } from '../project-request-form';
 import { ReferenceThumbnails } from '../components/ReferenceThumbnails';
 import { FieldError } from './FieldError';

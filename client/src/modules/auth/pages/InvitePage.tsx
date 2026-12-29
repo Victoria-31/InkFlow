@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { TextField } from '@/components/ui/TextField';
-import { HOME_PATHS } from '@/home-paths';
+import { HOME_PATHS } from '@/routing/home-paths';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { getProblem } from '@/request/http';
 import { useActivateInvite } from '../hooks/useActivateInvite';

@@ -1,15 +1,20 @@
 import type {
+  ArtistDashboard,
   ArtistProjectDetail,
   ArtistProjectListItem,
   InternalNote,
-  ProjectStatus,
   ProjectSummary,
   RequestDecisionInput,
 } from '@inkflow/shared';
 import { http } from './http';
 
-export async function getArtistProjects(status?: ProjectStatus) {
-  const { data } = await http.get<ArtistProjectListItem[]>('/artist/projects', { params: { status } });
+export async function getArtistDashboard() {
+  const { data } = await http.get<ArtistDashboard>('/artist/dashboard');
+  return data;
+}
+
+export async function getArtistProjects() {
+  const { data } = await http.get<ArtistProjectListItem[]>('/artist/projects');
   return data;
 }
 

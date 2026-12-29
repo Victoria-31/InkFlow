@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { idParamSchema, internalNoteSchema, messageSchema, projectListQuerySchema, requestDecisionSchema } from '@inkflow/shared';
+import { getArtistDashboard } from '../controllers/artist.controller.js';
 import { getThread, postMessage } from '../controllers/message.controller.js';
 import {
   acceptRequest,
@@ -16,6 +17,7 @@ import { validateBody, validateParams, validateQuery } from '../middlewares/vali
 export const artistSpaceRouter = Router();
 
 artistSpaceRouter.use(requireAuth, requireRole('ARTIST'));
+artistSpaceRouter.get('/dashboard', getArtistDashboard);
 artistSpaceRouter.get('/projects', validateQuery(projectListQuerySchema), listArtistProjects);
 artistSpaceRouter.get('/projects/:id', validateParams(idParamSchema), getArtistProject);
 artistSpaceRouter.patch(

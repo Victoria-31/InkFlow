@@ -24,6 +24,8 @@ export type ArtistProjectListItem = {
   styles: Tag[];
   budgetMin: number | null;
   budgetMax: number | null;
+  description: string;
+  hasValidatedSketch: boolean;
 };
 
 // Item of GET /api/client/projects (dates as ISO strings)
@@ -42,7 +44,6 @@ export type ClientProjectDetail = ClientProjectListItem & { size: string; descri
 export type ArtistProjectDetail = ArtistProjectListItem & {
   email: string;
   size: string;
-  description: string;
   availability: Availability[];
   flexibleSchedule: boolean;
   internalNote: string;

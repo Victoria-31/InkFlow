@@ -18,3 +18,16 @@ export type PublicArtist = {
 
 // Response of POST /api/artists/:username/projects
 export type CreatedProjectRequest = { id: number; status: ProjectStatus };
+
+// Response of GET /api/artist/dashboard (dates as ISO strings)
+export type ArtistDashboard = {
+  username: string;
+  nextAppointment: {
+    projectId: number;
+    date: string;
+    durationMinutes: number;
+    firstName: string;
+    lastName: string;
+    bodyArea: string;
+  } | null;
+};

@@ -4,6 +4,7 @@ import { useNewScreen } from '@/hooks/useNewScreen';
 import { getProblem } from '@/request/http';
 import { MessageThread } from '@/components/ui/MessageThread';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { STATUS_TONES } from '@/components/ui/status-tones';
 import { useClientProject } from '../hooks/useClientProject';
 
 export function ProjectPage() {
@@ -39,7 +40,7 @@ export function ProjectPage() {
             <h1 id="project-title" ref={headingRef} tabIndex={-1} className="page-title outline-none">
               {project.bodyArea}
             </h1>
-            <StatusBadge status={project.status} label={t(`clientStatus.${project.status}`)} />
+            <StatusBadge tone={STATUS_TONES[project.status]} label={t(`clientStatus.${project.status}`)} />
           </div>
           <p className="text-small text-muted-foreground">{t('myProjects.requestedOn', { date: requestedOn })}</p>
         </header>

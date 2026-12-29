@@ -19,3 +19,7 @@ export function formatSlot(t: TFunction, slot: Availability) {
   const [day, half] = slot.split('_');
   return `${t(`days.${day}`)} ${t(`halfDays.${half}`)}`;
 }
+
+export function formatShortDate(language: string, isoDate: string) {
+  return new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short' }).format(new Date(isoDate));
+}

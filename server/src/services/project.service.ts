@@ -25,6 +25,8 @@ function toArtistListItem(project: ArtistProjectRow): ArtistProjectListItem {
     styles: project.tags.map(({ tag }) => tag),
     budgetMin: project.clientBudgetMin?.toNumber() ?? null,
     budgetMax: project.clientBudgetMax?.toNumber() ?? null,
+    description: project.clientNote,
+    hasValidatedSketch: project.sketches.length > 0,
   };
 }
 
@@ -44,7 +46,6 @@ export async function getArtistProject(projectId: number, accountId: number): Pr
     ...toArtistListItem(project),
     email: project.prospectEmail,
     size: project.size,
-    description: project.clientNote,
     availability: project.clientAvailability,
     flexibleSchedule: project.clientFlexibleSchedule,
     internalNote: project.internalNote ?? '',
