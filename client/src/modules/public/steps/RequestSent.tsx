@@ -14,7 +14,7 @@ export function RequestSent({ artist, values, project }: RequestSentProps) {
   const longDate = new Intl.DateTimeFormat(i18n.language, { day: '2-digit', month: 'long', year: 'numeric' });
   const headingRef = useNewScreen<HTMLHeadingElement>();
   const name = artist.firstName;
-  const styles = artist.styles.filter((style) => values.tagIds.includes(style.id)).map((style) => style.name);
+  const styles = artist.allStyles.filter((style) => values.styleIds.includes(style.id)).map((style) => style.name);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">

@@ -1,10 +1,10 @@
 import { PrismaClient, type Prisma } from '@prisma/client';
-import { loginSchema } from '@inkflow/shared';
+import { loginSchema, usernameSchema } from '@inkflow/shared';
 import { hashPassword } from '../src/utils/password.js';
 
 const prisma = new PrismaClient();
 
-const USERNAME = 'ren-demo';
+const USERNAME = usernameSchema.parse('ren-demo');
 const PASSWORD_MIN_LENGTH = 12;
 
 async function main() {
@@ -20,7 +20,7 @@ async function main() {
     throw new Error(`DEMO_ARTIST_PASSWORD must be at least ${PASSWORD_MIN_LENGTH} characters long`);
   }
 
-  const specialties = ['Japonais', 'Blackwork'].map((name) => ({ tag: { connect: { name } } }));
+  const styles = ['Japonais', 'Blackwork'].map((name) => ({ tag: { connect: { name } } }));
 
   const account = {
     email,
@@ -39,8 +39,8 @@ async function main() {
 
   await prisma.artist.upsert({
     where: { username: USERNAME },
-    update: { ...profile, account: { update: account }, tags: { deleteMany: {}, create: specialties } },
-    create: { ...profile, username: USERNAME, account: { create: account }, tags: { create: specialties } },
+    update: { ...profile, account: { update: account }, tags: { deleteMany: {}, create: styles } },
+    create: { ...profile, username: USERNAME, account: { create: account }, tags: { create: styles } },
   });
 
   console.log(`Demo artist /${USERNAME} ready on ${new URL(databaseUrl).hostname}`);

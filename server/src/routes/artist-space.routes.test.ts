@@ -153,11 +153,11 @@ describe('GET /api/artist/dashboard', () => {
     expect(res.status).toBe(403);
   });
 
-  it('returns the public username and no session when none is planned', async () => {
+  it('returns no session when none is planned', async () => {
     const res = await request(app).get('/api/artist/dashboard').set('Cookie', emptyArtistCookie);
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ username: `${prefix}-mia`, nextAppointment: null });
+    expect(res.body).toEqual({ nextAppointment: null });
   });
 
   it('returns the earliest confirmed session still to come', async () => {

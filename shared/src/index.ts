@@ -7,6 +7,8 @@ export * from './invite.js';
 export * from './message.js';
 export * from './project.js';
 export * from './project-request.schema.js';
+export * from './image.js';
+export * from './profile.js';
 export * from './project-status.js';
 export * from './reference.js';
 export * from './request-decision.schema.js';

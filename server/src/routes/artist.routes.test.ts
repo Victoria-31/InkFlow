@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MAX_REFERENCE_BYTES } from '@inkflow/shared';
+import { MAX_IMAGE_BYTES } from '@inkflow/shared';
 import { app } from '../app.js';
 import { prisma } from '../db/prisma.js';
 import { sendMail } from '../utils/mailer.js';
@@ -21,7 +21,7 @@ const validRequest = () => ({
   email: `lea-${Date.now()}@example.com`,
   bodyArea: 'Nuque',
   size: '8 cm',
-  tagIds: [tagId],
+  styleIds: [tagId],
   budgetMin: 300,
   budgetMax: 450,
   description: 'Un ensō avec quelques tiges de bambou.',
@@ -80,7 +80,7 @@ describe('GET /api/artists/:username', () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ username, firstName: 'Ren', city: 'Lyon', workingSlots: ['TUE_PM', 'SAT_AM'] });
-    expect(res.body.styles).toContainEqual({ id: tagId, name: 'Test style' });
+    expect(res.body.allStyles).toContainEqual({ id: tagId, name: 'Test style' });
   });
 
   it('returns 404 for an unknown artist', async () => {
@@ -151,7 +151,7 @@ describe('POST /api/artists/:username/projects', () => {
   });
 
   it('accepts a request without style', async () => {
-    const res = await sendRequest({ ...validRequest(), tagIds: [] });
+    const res = await sendRequest({ ...validRequest(), styleIds: [] });
 
     expect(res.status).toBe(201);
   });
@@ -199,10 +199,10 @@ describe('POST /api/artists/:username/projects', () => {
   });
 
   it('rejects an unknown style', async () => {
-    const res = await sendRequest({ ...validRequest(), tagIds: [999999] });
+    const res = await sendRequest({ ...validRequest(), styleIds: [999999] });
 
     expect(res.status).toBe(400);
-    expect(res.body.errors.tagIds).toBe('unknown_tag');
+    expect(res.body.errors.styleIds).toBe('unknown_style');
   });
 
   it('rejects texts above their maximum length', async () => {
@@ -245,7 +245,7 @@ describe('POST /api/artists/:username/projects with reference images', () => {
   });
 
   it('rejects an image above 10 MB', async () => {
-    const res = await sendRequest(validRequest(), [Buffer.concat([png, Buffer.alloc(MAX_REFERENCE_BYTES)])]);
+    const res = await sendRequest(validRequest(), [Buffer.concat([png, Buffer.alloc(MAX_IMAGE_BYTES)])]);
 
     expect(res.status).toBe(413);
     expect(res.body.errors.references).toBe('image_too_large');

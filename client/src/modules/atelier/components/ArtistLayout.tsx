@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Archive, Layers } from 'lucide-react';
 import { LogoutButton } from '@/components/LogoutButton';
 import logo from '@/assets/logo.svg';
-import { useArtistDashboard } from '../hooks/useArtistDashboard';
-import { CopyRequestLink } from './CopyRequestLink';
+import { AccountLink } from './AccountLink';
 
 const ARTIST_NAV_LINKS = [
   { to: '/artist/projects', label: 'artistNav.dashboard', icon: Layers },
@@ -13,7 +12,6 @@ const ARTIST_NAV_LINKS = [
 
 export function ArtistLayout() {
   const { t } = useTranslation();
-  const { data: dashboard } = useArtistDashboard();
 
   return (
     <div className="lg:flex">
@@ -39,8 +37,8 @@ export function ArtistLayout() {
               </NavLink>
             ))}
           </nav>
-          <div className="flex items-start gap-2 lg:flex-col">
-            {dashboard && <CopyRequestLink username={dashboard.username} />}
+          <div className="flex items-center gap-2 lg:mt-auto lg:flex-col lg:items-start">
+            <AccountLink />
             <LogoutButton />
           </div>
         </div>

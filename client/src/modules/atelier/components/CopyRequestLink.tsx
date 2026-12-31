@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Link2 } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -13,7 +13,8 @@ export function CopyRequestLink({ username }: { username: string }) {
     const resetTimer = setTimeout(() => setState('idle'), 2000);
     return () => clearTimeout(resetTimer);
   }, [state]);
-  const url = `${window.location.origin}/${username}/request`;
+  const path = `/${username}/request`;
+  const url = `${window.location.origin}${path}`;
 
   async function handleCopy() {
     try {
@@ -25,16 +26,15 @@ export function CopyRequestLink({ username }: { username: string }) {
   }
 
   return (
-    <div className="flex flex-col items-end gap-2 lg:items-start">
-      <Button
-        variant="secondary"
-        aria-label={t('artistNav.copyLink')}
-        onClick={handleCopy}
-        className="size-11 px-0 sm:h-10 sm:w-auto sm:px-4"
-      >
-        {state === 'copied' ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}
-        <span className="hidden sm:inline">{state === 'copied' ? t('artistNav.copied') : t('artistNav.myLink')}</span>
-      </Button>
+    <div className="flex w-full max-w-md flex-col gap-2 lg:max-w-none">
+      <p className="text-small text-muted-foreground">{t('artistNav.requestLink')}</p>
+      <div className="flex h-11 items-center gap-2 rounded-md border border-input bg-card pl-3">
+        <span className="min-w-0 flex-1 truncate text-body">{`${window.location.host}${path}`}</span>
+        <Button variant="ghost" onClick={handleCopy} className="h-full rounded-l-none">
+          {state === 'copied' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+          {state === 'copied' ? t('artistNav.copied') : t('artistNav.copy')}
+        </Button>
+      </div>
       <p role="status" className="text-small text-muted-foreground">
         {state === 'copied' && <span className="sr-only">{t('artistNav.linkCopied')}</span>}
         {state === 'failed' && t('artistNav.copyFailed', { url })}

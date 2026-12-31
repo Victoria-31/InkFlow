@@ -3,9 +3,9 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { ChoicePill } from '@/components/ui/ChoicePill';
 import { Label } from '@/components/ui/Label';
 import { TextField } from '@/components/ui/TextField';
-import { AvailabilityGrid } from '../components/AvailabilityGrid';
-import { toggle } from '../project-request-form';
-import { FieldError } from './FieldError';
+import { AvailabilityGrid } from '@/components/ui/AvailabilityGrid';
+import { toggle } from '@/utils/toggle';
+import { FieldError } from '@/components/ui/FieldError';
 import type { StepProps } from './types';
 
 export function ProjectStep({ artist, values, errors, errorText, update }: StepProps) {
@@ -34,21 +34,21 @@ export function ProjectStep({ artist, values, errors, errorText, update }: StepP
             />
           </div>
 
-          <fieldset aria-describedby={errors.tagIds ? 'tagIds-error' : undefined} className="flex flex-col gap-2">
+          <fieldset aria-describedby={errors.styleIds ? 'styleIds-error' : undefined} className="flex flex-col gap-2">
             <legend className="mb-2 text-body font-medium">{t('request.project.styles')}</legend>
             <ul className="flex flex-wrap gap-2">
-              {artist.styles.map((style) => (
+              {artist.allStyles.map((style) => (
                 <li key={style.id}>
                   <ChoicePill
                     label={style.name}
-                    checked={values.tagIds.includes(style.id)}
-                    onChange={() => update({ tagIds: toggle(values.tagIds, style.id) })}
-                    invalid={Boolean(errors.tagIds)}
+                    checked={values.styleIds.includes(style.id)}
+                    onChange={() => update({ styleIds: toggle(values.styleIds, style.id) })}
+                    invalid={Boolean(errors.styleIds)}
                   />
                 </li>
               ))}
             </ul>
-            <FieldError id="tagIds-error" message={errorText('tagIds')} />
+            <FieldError id="styleIds-error" message={errorText('styleIds')} />
           </fieldset>
         </div>
 

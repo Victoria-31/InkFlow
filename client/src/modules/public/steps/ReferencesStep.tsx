@@ -1,10 +1,10 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImagePlus } from 'lucide-react';
-import { MAX_REFERENCE_MB, MAX_REFERENCES, REFERENCE_TYPES } from '@inkflow/shared';
+import { IMAGE_TYPES, MAX_IMAGE_MB, MAX_REFERENCES } from '@inkflow/shared';
 import { Button } from '@/components/ui/Button';
 import { addReferences, type ReferenceFile } from '../project-request-form';
-import { FieldError } from './FieldError';
+import { FieldError } from '@/components/ui/FieldError';
 import type { StepProps } from './types';
 
 export function ReferencesStep({ values, errorText, update }: StepProps) {
@@ -35,7 +35,7 @@ export function ReferencesStep({ values, errorText, update }: StepProps) {
           id="references"
           type="file"
           multiple
-          accept={REFERENCE_TYPES.join(',')}
+          accept={IMAGE_TYPES.join(',')}
           onChange={handleAdd}
           aria-invalid={Boolean(message)}
           aria-describedby={message ? 'references-hint references-error' : 'references-hint'}
@@ -49,7 +49,7 @@ export function ReferencesStep({ values, errorText, update }: StepProps) {
           {t('request.references.add')}
         </label>
         <p id="references-hint" className="text-small text-muted-foreground">
-          {t('request.references.hint', { count: MAX_REFERENCES, megabytes: MAX_REFERENCE_MB })}
+          {t('request.references.hint', { count: MAX_REFERENCES, megabytes: MAX_IMAGE_MB })}
         </p>
         <div role="alert">
           <FieldError id="references-error" message={message} />

@@ -7,7 +7,8 @@
     "logout": "Se déconnecter",
     "notSpecified": "Non précisé",
     "flexibleSchedule": "Emploi du temps variable",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "styles": "Styles"
   },
   "header": {
     "studio": "Atelier {{name}}",
@@ -22,7 +23,6 @@
   "artist": {
     "tagline": "L’encre raconte votre histoire.",
     "photoAlt": "{{name}} au travail dans son atelier",
-    "specialties": "Spécialités",
     "journeyTitle": "Du papier à la peau",
     "journey": {
       "1": {
@@ -137,7 +137,6 @@
     "availability_required": "Cochez au moins une demi-journée, ou indiquez que votre emploi du temps change souvent.",
     "invalid_availability": "Demi-journée invalide.",
     "not_working_slot": "L’atelier n’est pas ouvert sur l’une des demi-journées choisies.",
-    "unknown_tag": "Un des styles choisis n’existe plus.",
     "consent_required": "Votre accord est nécessaire pour envoyer la demande.",
     "invalid_credentials": "Email ou mot de passe incorrect.",
     "invalid_id": "Identifiant invalide.",
@@ -146,7 +145,8 @@
     "password_mismatch": "Les deux mots de passe ne sont pas identiques.",
     "invalid_image": "Ce format n’est pas accepté. Choisissez une image JPEG, PNG ou WebP.",
     "image_too_large": "Cette image est trop lourde.",
-    "too_many_images": "Vous avez atteint le nombre maximum d’images."
+    "too_many_images": "Vous avez atteint le nombre maximum d’images.",
+    "unknown_style": "Un des styles choisis n’existe plus."
   },
   "daysShort": {
     "MON": "Lun",
@@ -214,11 +214,31 @@
     "label": "Espace atelier",
     "dashboard": "Projets",
     "archive": "Archives",
-    "myLink": "Mon lien",
-    "copyLink": "Copier mon lien de demande",
     "copied": "Copié",
     "linkCopied": "Lien copié",
-    "copyFailed": "Copie impossible. Votre lien : {{url}}"
+    "copyFailed": "Copie impossible. Votre lien : {{url}}",
+    "requestLink": "Votre lien de demande",
+    "copy": "Copier"
+  },
+  "profile": {
+    "title": "Mon profil",
+    "viewPage": "Voir ma page",
+    "preview": "Aperçu",
+    "addPortrait": "Ajouter une photo",
+    "changePortrait": "Changer la photo",
+    "portraitSending": "Envoi de la photo…",
+    "portraitSaved": "Photo enregistrée. Elle est déjà visible sur votre page.",
+    "pageSection": "Votre page",
+    "pageSectionHint": "Ce que découvrent les prospects en ouvrant votre lien.",
+    "city": "Ville",
+    "bio": "Présentation",
+    "studioSection": "Votre atelier",
+    "studioSectionHint": "Pour organiser vos séances. Votre adresse n’est jamais affichée publiquement.",
+    "address": "Adresse de l’atelier",
+    "workingSlots": "Demi-journées de travail",
+    "workingSlotsHint": "Les prospects ne pourront proposer que ces demi-journées dans leur demande.",
+    "save": "Enregistrer",
+    "saved": "Modifications enregistrées."
   },
   "requests": {
     "back": "Tous les projets",

@@ -1,7 +1,7 @@
 import type { Availability } from './availability.js';
 import type { ProjectStatus } from './project-status.js';
 
-export type Tag = { id: number; name: string };
+export type Style = { id: number; name: string };
 
 // Response of GET /api/artists/:username
 export type PublicArtist = {
@@ -12,8 +12,8 @@ export type PublicArtist = {
   city: string | null;
   portrait: string | null;
   workingSlots: Availability[];
-  specialties: Tag[];
-  styles: Tag[];
+  styles: Style[];
+  allStyles: Style[];
 };
 
 // Response of POST /api/artists/:username/projects
@@ -21,7 +21,6 @@ export type CreatedProjectRequest = { id: number; status: ProjectStatus };
 
 // Response of GET /api/artist/dashboard (dates as ISO strings)
 export type ArtistDashboard = {
-  username: string;
   nextAppointment: {
     projectId: number;
     date: string;

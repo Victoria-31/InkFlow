@@ -1,12 +1,11 @@
 import {
-  MAX_REFERENCE_BYTES,
   MAX_REFERENCES,
-  REFERENCE_TYPES,
   type Availability,
   type FieldErrors,
   type ProjectRequestInput,
   type PublicArtist,
 } from '@inkflow/shared';
+import { findImageError } from '@/utils/image';
 
 export type ReferenceFile = { file: File; previewUrl: string };
 
@@ -14,7 +13,7 @@ export type ReferenceFile = { file: File; previewUrl: string };
 export type FormValues = Omit<ProjectRequestInput, 'budgetMin' | 'budgetMax' | 'consent'> & {
   budgetMin: string;
   budgetMax: string;
-  tagIds: number[];
+  styleIds: number[];
   availability: Availability[];
   flexibleSchedule: boolean;
   references: ReferenceFile[];
@@ -24,7 +23,7 @@ export type FormValues = Omit<ProjectRequestInput, 'budgetMin' | 'budgetMax' | '
 export const emptyForm: FormValues = {
   bodyArea: '',
   size: '',
-  tagIds: [],
+  styleIds: [],
   budgetMin: '',
   budgetMax: '',
   description: '',
@@ -42,7 +41,7 @@ export type Step = (typeof STEPS)[number];
 
 // Fields validated before leaving each step
 export const STEP_FIELDS: Record<Step, string[]> = {
-  project: ['bodyArea', 'size', 'tagIds', 'budgetMin', 'budgetMax', 'description', 'availability', 'flexibleSchedule'],
+  project: ['bodyArea', 'size', 'styleIds', 'budgetMin', 'budgetMax', 'description', 'availability', 'flexibleSchedule'],
   references: ['references'],
   contact: ['firstName', 'lastName', 'email'],
   review: ['consent'],
@@ -51,11 +50,11 @@ export const STEP_FIELDS: Record<Step, string[]> = {
 // The artist can change their slots or styles while the form is open: a removed choice
 // could no longer be unticked and the API would reject the request
 export function keepAvailableChoices(values: FormValues, artist: PublicArtist) {
-  const styleIds = artist.styles.map((style) => style.id);
+  const styleIds = artist.allStyles.map((style) => style.id);
   return {
     ...values,
     availability: values.availability.filter((slot) => artist.workingSlots.includes(slot)),
-    tagIds: values.tagIds.filter((id) => styleIds.includes(id)),
+    styleIds: values.styleIds.filter((id) => styleIds.includes(id)),
   };
 }
 
@@ -68,15 +67,9 @@ export function toRequest(values: FormValues) {
   return { ...values, budgetMin: toAmount(values.budgetMin), budgetMax: toAmount(values.budgetMax) };
 }
 
-export function toggle<T>(list: T[], item: T) {
-  return list.includes(item) ? list.filter((value) => value !== item) : [...list, item];
-}
-
 function findReferenceError(file: File, count: number) {
-  if (!REFERENCE_TYPES.includes(file.type)) return 'invalid_image';
-  if (file.size > MAX_REFERENCE_BYTES) return 'image_too_large';
   if (count >= MAX_REFERENCES) return 'too_many_images';
-  return undefined;
+  return findImageError(file);
 }
 
 export function addReferences(current: ReferenceFile[], files: File[]) {

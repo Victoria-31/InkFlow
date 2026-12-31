@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Tag } from './artist.js';
+import type { Style } from './artist.js';
 import type { Availability } from './availability.js';
 import { PROJECT_STATUSES, type ProjectStatus } from './project-status.js';
 import type { ReferenceImage } from './reference.js';
@@ -21,7 +21,7 @@ export type ArtistProjectListItem = {
   firstName: string;
   lastName: string;
   bodyArea: string;
-  styles: Tag[];
+  styles: Style[];
   budgetMin: number | null;
   budgetMax: number | null;
   description: string;

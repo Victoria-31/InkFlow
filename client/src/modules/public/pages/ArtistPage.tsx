@@ -1,7 +1,9 @@
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
+import { ArtistHero } from '@/components/ui/ArtistHero';
 import { buttonVariants } from '@/components/ui/Button';
+import { StyleList } from '@/components/ui/StyleList';
 import { ArtistQueryState } from '../components/ArtistQueryState';
 import { PublicPage } from '../components/PublicPage';
 import { useArtist } from '../hooks/useArtist';
@@ -14,36 +16,13 @@ export function ArtistPage() {
   if (!query.data) return <ArtistQueryState query={query} />;
 
   const artist = query.data;
-  const fullName = `${artist.firstName} ${artist.lastName}`;
-
   return (
     <PublicPage artist={artist}>
       <div className="grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:pt-8">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-card sm:aspect-square">
-          {artist.portrait && (
-            <img
-              src={artist.portrait}
-              alt={t('artist.photoAlt', { name: artist.firstName })}
-              className="size-full object-cover"
-            />
-          )}
-          {/* Gradient so the title stays readable on the photo */}
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-background via-background/80 to-transparent p-6 pt-24 sm:p-8">
-            <p className="eyebrow">{[fullName, artist.city].filter(Boolean).join(' / ')}</p>
-            <h1 className="page-title">{t('artist.tagline')}</h1>
-          </div>
-        </div>
+        <ArtistHero {...artist} />
 
         <div className="flex flex-col gap-6">
-          {artist.specialties.length > 0 && (
-            <ul aria-label={t('artist.specialties')} className="flex flex-wrap gap-2">
-              {artist.specialties.map((tag) => (
-                <li key={tag.id} className="rounded-full bg-card px-3 py-1 text-small">
-                  {tag.name}
-                </li>
-              ))}
-            </ul>
-          )}
+          <StyleList styles={artist.styles} />
           {artist.bio && <p className="text-body text-muted-foreground">{artist.bio}</p>}
 
           <section aria-labelledby="journey" className="flex flex-col gap-4">

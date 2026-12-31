@@ -43,13 +43,13 @@ export async function createProjectRequest(username: string, request: ProjectReq
   }
 
   // Styles are optional; an empty list passes this check
-  const tagIds = [...new Set(request.tagIds)];
-  if ((await tagRepository.countByIds(tagIds)) !== tagIds.length) {
-    throw new HttpError(400, 'validation_error', { tagIds: 'unknown_tag' });
+  const styleIds = [...new Set(request.styleIds)];
+  if ((await tagRepository.countByIds(styleIds)) !== styleIds.length) {
+    throw new HttpError(400, 'validation_error', { styleIds: 'unknown_style' });
   }
 
   const files = images.map(toStoredFile);
-  const project = await saveRequest(artist.id, { ...request, tagIds }, files);
+  const project = await saveRequest(artist.id, { ...request, styleIds }, files);
   void sendWithoutFailing(newRequestEmail(artist.account, `${request.firstName} ${request.lastName}`, project.id));
   return project;
 }
