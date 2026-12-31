@@ -10,7 +10,7 @@ export function ArtistSummaryCard({ artist }: { artist: PublicArtist }) {
           {artist.firstName} {artist.lastName}
         </p>
         <p className="text-small text-muted-foreground">
-          {[artist.city, ...artist.specialties.map((tag) => tag.name)].filter(Boolean).join(' · ')}
+          {[artist.city, ...artist.styles.map((style) => style.name)].filter(Boolean).join(' · ')}
         </p>
       </div>
     </div>

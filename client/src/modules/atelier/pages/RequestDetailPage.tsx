@@ -1,11 +1,11 @@
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { StyleList } from '@/components/ui/StyleList';
 import { useNewScreen } from '@/hooks/useNewScreen';
 import { formatBudget, formatSlot } from '@/utils/format';
 import { getProblem } from '@/request/http';
 import { ReferenceGallery } from '../components/ReferenceGallery';
 import { RequestDecisionDialog } from '../components/RequestDecisionDialog';
-import { StyleTags } from '../components/StyleTags';
 import { useArtistProject } from '../hooks/useArtistProject';
 
 export function RequestDetailPage() {
@@ -80,7 +80,7 @@ function RequestDetail({ id }: { id: number }) {
           </div>
           <div className="flex flex-col gap-2">
             <dt className="text-small text-muted-foreground">{t('requests.styles')}</dt>
-            <dd>{request.styles.length > 0 ? <StyleTags styles={request.styles} /> : t('common.notSpecified')}</dd>
+            <dd>{request.styles.length > 0 ? <StyleList styles={request.styles} /> : t('common.notSpecified')}</dd>
           </div>
           <div className="flex flex-col gap-2 sm:col-span-2">
             <dt className="text-small text-muted-foreground">{t('requests.availability')}</dt>

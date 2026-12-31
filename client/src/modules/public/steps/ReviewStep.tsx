@@ -5,13 +5,13 @@ import { Label } from '@/components/ui/Label';
 import { formatBudget, formatSlot } from '@/utils/format';
 import { toRequest } from '../project-request-form';
 import { ReferenceThumbnails } from '../components/ReferenceThumbnails';
-import { FieldError } from './FieldError';
+import { FieldError } from '@/components/ui/FieldError';
 import type { StepProps } from './types';
 
 export function ReviewStep({ artist, values, errors, errorText, update }: StepProps) {
   const { t, i18n } = useTranslation();
   const none = t('common.notSpecified');
-  const styles = artist.styles.filter((style) => values.tagIds.includes(style.id)).map((style) => style.name);
+  const styles = artist.allStyles.filter((style) => values.styleIds.includes(style.id)).map((style) => style.name);
   const budget = formatBudget(t, i18n.language, toRequest(values));
   const slots = values.availability.map((slot) => formatSlot(t, slot));
   if (values.flexibleSchedule) slots.push(t('common.flexibleSchedule'));

@@ -16,7 +16,7 @@ export const projectRequestSchema = z
     email: requiredText(255).pipe(z.email('invalid_email')),
     bodyArea: requiredText(100),
     size: requiredText(50),
-    tagIds: z.array(z.number().int().positive()).default([]),
+    styleIds: z.array(z.number().int().positive()).default([]),
     budgetMin: budget.optional(),
     budgetMax: budget.optional(),
     description: requiredText(2000),

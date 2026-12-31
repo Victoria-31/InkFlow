@@ -1,5 +1,8 @@
 import type {
   ArtistDashboard,
+  ArtistPortrait,
+  ArtistProfile,
+  ArtistProfileInput,
   ArtistProjectDetail,
   ArtistProjectListItem,
   InternalNote,
@@ -39,5 +42,22 @@ export async function resendInvite(id: number) {
 
 export async function updateInternalNote(id: number, note: InternalNote) {
   const { data } = await http.patch<InternalNote>(`/artist/projects/${id}/note`, note);
+  return data;
+}
+
+export async function getArtistProfile() {
+  const { data } = await http.get<ArtistProfile>('/artist/profile');
+  return data;
+}
+
+export async function updateArtistProfile(profile: ArtistProfileInput) {
+  const { data } = await http.put<ArtistProfile>('/artist/profile', profile);
+  return data;
+}
+
+export async function updateArtistPortrait(file: File) {
+  const form = new FormData();
+  form.append('portrait', file);
+  const { data } = await http.put<ArtistPortrait>('/artist/profile/portrait', form);
   return data;
 }

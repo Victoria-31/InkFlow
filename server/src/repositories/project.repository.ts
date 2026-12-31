@@ -15,7 +15,7 @@ export function createRequest(artistId: number, request: ProjectRequest, referen
     budgetMax,
     availability,
     flexibleSchedule,
-    tagIds,
+    styleIds,
     consent,
     ...project
   } = request;
@@ -32,7 +32,7 @@ export function createRequest(artistId: number, request: ProjectRequest, referen
       clientBudgetMax: budgetMax,
       clientAvailability: availability,
       clientFlexibleSchedule: flexibleSchedule,
-      tags: { create: tagIds.map((tagId) => ({ tagId })) },
+      tags: { create: styleIds.map((tagId) => ({ tagId })) },
       references: { create: referenceFiles.map((file) => ({ file, source: 'CLIENT' })) },
     },
     select: { id: true, status: true, createdAt: true },
